@@ -18,5 +18,5 @@ The framework themes carry copies under `themes/*/images/tlania/`. To replace th
 replace the SVG masters in `src/branding/` of tlania-release, run `src/branding/render.sh`
 (rsvg-convert and ImageMagick) and copy the files the themes use.
 
-These assets never include AlmaLinux OS logos (AlmaLinux trademark policy), nor Issabel or
-Elastix logos.
+These assets never include AlmaLinux OS logos (AlmaLinux trademark policy) nor the logos of
+the projects Tlania derives from.

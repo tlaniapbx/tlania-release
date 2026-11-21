@@ -148,7 +148,7 @@ for f in "$bd"/*.svg; do
     grep -q '<svg xmlns="http://www.w3.org/2000/svg"' "$f" && ! grep -qiE '<(script|image)|href=' "$f" \
         && ok "$(basename "$f") is a self-contained SVG" || bad "$(basename "$f") not a self-contained SVG"
 done
-grep -rliE 'issabel|elastix|almalinux' "$bd"/*.svg >/dev/null && bad "an SVG names another product" || ok "no other product in the SVGs"
+grep -rliE 'almalinux|<text' "$bd"/*.svg >/dev/null && bad "an SVG names another product or embeds text" || ok "SVGs carry no other product name and no text element"
 
 echo "rpm_test: $pass passed, $fail failed"
 [ "$fail" = 0 ]

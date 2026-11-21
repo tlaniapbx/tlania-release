@@ -91,8 +91,8 @@ Logos and artwork used by the Tlania web interface, reports and e-mail
 templates, in /usr/share/tlania/branding: the Tlania logo (SVG and PNG, for
 dark and light backgrounds), the square symbol (SVG and PNG from 32 to 512
 pixels), the loading indicator, the browser icon, the PDF report logo and the
-e-mail template logo. It contains no AlmaLinux OS logo and no Issabel or
-Elastix logo.
+e-mail template logo. It contains no AlmaLinux OS logo and no logo of the
+projects Tlania derives from.
 
 %prep
 
