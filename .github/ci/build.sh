@@ -9,6 +9,8 @@ set -uo pipefail
 top=$(pwd)
 out=${OUT:-$top/ci-out}
 mkdir -p "$out"
+# RPMs of a previous run would be picked up by the tests and published as artifacts
+rm -f "$out"/*.rpm
 spec=tlania-release.spec
 group() { echo "::group::$*"; }
 endgroup() { echo "::endgroup::"; }

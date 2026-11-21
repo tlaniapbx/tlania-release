@@ -10,6 +10,10 @@ on:
     branches: [main, tlania]
   workflow_dispatch:
 
+# the jobs only read the repository
+permissions:
+  contents: read
+
 concurrency:
   group: el10-${{ github.ref }}
   cancel-in-progress: true
@@ -21,10 +25,10 @@ jobs:
       image: almalinux:10
     timeout-minutes: 30
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - name: Build RPMs, run tests and rpmlint
         run: bash .github/ci/build.sh
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: success()
         with:
           name: rpms-${{ github.event.repository.name }}-${{ github.sha }}
@@ -32,7 +36,7 @@ jobs:
             ci-out/*.rpm
             ci-out/rpmlint.txt
           retention-days: 14
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         if: failure()
         with:
           name: el10-logs
@@ -46,7 +50,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 0
       - name: gitleaks (whole history, reviewed allowlist in .gitleaks.toml)

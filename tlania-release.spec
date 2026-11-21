@@ -126,3 +126,5 @@ fi
 - The first install of the tlania meta package applies the asterisk.service
   preset at the end of the transaction: tlania-asterisk's %%systemd_post may
   run before 90-tlania.preset is installed. Upgrades leave it alone.
+- CI: build.sh removes the RPMs of a previous run from ci-out/ first; the
+  workflow token is read-only and the actions are pinned to commit SHAs.
