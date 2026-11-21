@@ -1,0 +1,61 @@
+# Builds the tlania-release, tlania and tlania-branding RPMs on AlmaLinux 10, runs the
+# repository tests and rpmlint (.github/ci/build.sh), and scans the history with gitleaks.
+name: EL10 build and tests
+
+on:
+  push:
+    branches: [main, tlania]
+    paths-ignore: ['**.md']
+  pull_request:
+    branches: [main, tlania]
+  workflow_dispatch:
+
+concurrency:
+  group: el10-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  el10:
+    runs-on: ubuntu-latest
+    container:
+      image: almalinux:10
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build RPMs, run tests and rpmlint
+        run: bash .github/ci/build.sh
+      - uses: actions/upload-artifact@v4
+        if: success()
+        with:
+          name: rpms-${{ github.event.repository.name }}-${{ github.sha }}
+          path: |
+            ci-out/*.rpm
+            ci-out/rpmlint.txt
+          retention-days: 14
+      - uses: actions/upload-artifact@v4
+        if: failure()
+        with:
+          name: el10-logs
+          path: |
+            ci-out/
+            !ci-out/*.rpm
+          retention-days: 7
+          if-no-files-found: ignore
+
+  gitleaks:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: gitleaks (whole history, reviewed allowlist in .gitleaks.toml)
+        shell: bash
+        run: |
+          set -euo pipefail
+          V=8.30.1
+          curl -sSLO "https://github.com/gitleaks/gitleaks/releases/download/v$V/gitleaks_${V}_linux_x64.tar.gz"
+          curl -sSLO "https://github.com/gitleaks/gitleaks/releases/download/v$V/gitleaks_${V}_checksums.txt"
+          grep "gitleaks_${V}_linux_x64.tar.gz" "gitleaks_${V}_checksums.txt" | sha256sum -c -
+          tar -xzf "gitleaks_${V}_linux_x64.tar.gz" gitleaks
+          ./gitleaks git . --config .gitleaks.toml --redact --no-banner

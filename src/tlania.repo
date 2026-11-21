@@ -1,0 +1,27 @@
+# Tlania package repositories. Packages and repository metadata are signed with the
+# Tlania release key (fingerprint A6D2 4829 7AB2 E6CE E70A  5C5E 755F C777 9BC9 9E1A).
+# AlmaLinux OS and EPEL come from their own repositories; Tlania does not mirror them.
+
+[tlania]
+name=Tlania $releasever - $basearch
+baseurl=https://tlaniapbx.github.io/tlania-repo/el10/$basearch/
+enabled=1
+gpgcheck=1
+repo_gpgcheck=1
+gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-Tlania
+
+[tlania-source]
+name=Tlania $releasever - Source
+baseurl=https://tlaniapbx.github.io/tlania-repo/el10/SRPMS/
+enabled=0
+gpgcheck=1
+repo_gpgcheck=1
+gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-Tlania
+
+[tlania-testing]
+name=Tlania $releasever - Testing - $basearch
+baseurl=https://tlaniapbx.github.io/tlania-repo/el10/testing/$basearch/
+enabled=0
+gpgcheck=1
+repo_gpgcheck=1
+gpgkey=file:///etc/pki/rpm-gpg/RPM-GPG-KEY-Tlania

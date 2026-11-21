@@ -1,0 +1,12 @@
+Tlania
+Copyright (C) 2026 Evert Daniel Romero Garrido (modernization and Tlania distribution)
+
+Tlania is derived from Issabel, Copyright (C) Issabel Foundation and contributors.
+Issabel is derived from Elastix, Copyright (C) PaloSanto Solutions S.A.
+issabelPBX is derived from FreePBX 2.x, Copyright (C) its respective authors.
+
+Tlania is distributed with packages of AlmaLinux OS 10. Tlania is not AlmaLinux OS
+and is not endorsed by the AlmaLinux OS Foundation.
+
+Every component keeps its original license texts and copyright headers; see the
+LICENSE, COPYING, NOTICE and THIRD_PARTY.md files of each repository.
