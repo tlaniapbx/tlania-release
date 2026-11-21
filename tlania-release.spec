@@ -4,8 +4,10 @@
 # /etc/os-release: the operating system stays unmodified AlmaLinux OS 10 (decision D1).
 
 Name:           tlania-release
-Version:        1.0
-Release:        1%{?dist}
+Version:        0.1.0
+# alpha (proof of concept), D20: pre-release Release below 1 so 0.1.0 final sorts after it
+Release:        0.1.alpha1%{?dist}
+%global product_label %{version} alpha
 Summary:        Tlania release file and package repository configuration
 License:        GPL-3.0-or-later
 URL:            https://github.com/tlaniapbx/tlania-release
@@ -78,7 +80,7 @@ install -D -p -m 0644 %{SOURCE2} %{buildroot}%{_sysconfdir}/issue.d/tlania.issue
 install -D -p -m 0644 %{SOURCE3} %{buildroot}%{_sysconfdir}/motd.d/tlania
 install -D -p -m 0644 %{SOURCE4} %{buildroot}%{_datadir}/tlania/branding/README.md
 install -d -m 0755 %{buildroot}%{_sysconfdir}/dnf/vars
-echo "Tlania %{version}" > %{buildroot}%{_sysconfdir}/tlania-release
+echo "Tlania %{product_label}" > %{buildroot}%{_sysconfdir}/tlania-release
 echo "%{version}" > %{buildroot}%{_sysconfdir}/dnf/vars/tlaniarelease
 install -D -p -m 0644 %{SOURCE5} %{buildroot}%{_licensedir}/%{name}/LICENSE
 install -D -p -m 0644 %{SOURCE6} %{buildroot}%{_licensedir}/%{name}/NOTICE
@@ -120,6 +122,10 @@ fi
 %{_datadir}/tlania/branding/README.md
 
 %changelog
+* Sat Nov 21 2026 Evert Daniel Romero Garrido <taniapbx@gmail.com> - 0.1.0-0.1.alpha1
+- First public build is an alpha / proof of concept: Tlania 0.1.0 alpha
+  (renumbered from the unpublished 1.0-1).
+
 * Sat Nov 21 2026 Evert Daniel Romero Garrido <taniapbx@gmail.com> - 1.0-1
 - First release: tlania-release, tlania meta package, tlania-branding skeleton
 - 90-tlania.preset enables asterisk.service on fresh installs.

@@ -49,9 +49,12 @@ done
 cfg=$(rpm -qp --configfiles "$rel")
 grep -qx /etc/yum.repos.d/tlania.repo <<<"$cfg" && ok "tlania.repo is %config" || bad "tlania.repo not %config"
 (cd "$work" && rpm2cpio "$rel" | cpio -idm --quiet) || bad "cannot unpack $rel"
-[ "$(cat "$work/etc/tlania-release" 2>/dev/null)" = "Tlania 1.0" ] && ok "/etc/tlania-release = Tlania 1.0" \
+[ "$(cat "$work/etc/tlania-release" 2>/dev/null)" = "Tlania 0.1.0 alpha" ] && ok "/etc/tlania-release = Tlania 0.1.0 alpha" \
     || bad "/etc/tlania-release content: $(cat "$work/etc/tlania-release" 2>/dev/null)"
-[ "$(cat "$work/etc/dnf/vars/tlaniarelease" 2>/dev/null)" = "1.0" ] && ok "dnf var tlaniarelease = 1.0" \
+# console banners name the alpha and are not empty (D20)
+grep -q 'Tlania 0.1.0 alpha' "$work/etc/issue.d/tlania.issue" 2>/dev/null && ok "issue names Tlania 0.1.0 alpha" || bad "issue banner"
+grep -q 'no apta para producción' "$work/etc/motd.d/tlania" 2>/dev/null && ok "motd says proof of concept, not for production" || bad "motd banner"
+[ "$(cat "$work/etc/dnf/vars/tlaniarelease" 2>/dev/null)" = "0.1.0" ] && ok "dnf var tlaniarelease = 0.1.0" \
     || bad "dnf var tlaniarelease"
 
 # ini value: ini <file> <section> <key>
