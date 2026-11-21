@@ -29,6 +29,9 @@ for f in /etc/os-release /usr/lib/os-release /etc/system-release /etc/redhat-rel
     grep -qx "$f" <<<"$files" && bad "ships $f" || ok "does not ship $f"
 done
 req=$(rpm -qp --requires "$rel")
+# services of a Tlania system enabled by presets on fresh installs (asterisk.service has no
+# enable in its own scriptlets: %systemd_post follows the preset)
+grep -qx '/usr/lib/systemd/system-preset/90-tlania.preset' <<<"$files" && ok "ships 90-tlania.preset" || bad "missing 90-tlania.preset"
 grep -qx 'epel-release' <<<"$req" && ok "Requires epel-release" || bad "missing Requires epel-release"
 grep -q 'remi' <<<"$req" && bad "requires Remi" || ok "no Remi requires (D9)"
 

@@ -10,6 +10,7 @@ Summary:        Tlania release file and package repository configuration
 License:        GPL-3.0-or-later
 URL:            https://github.com/tlaniapbx/tlania-release
 BuildArch:      noarch
+BuildRequires:  systemd-rpm-macros
 Source0:        tlania.repo
 Source1:        RPM-GPG-KEY-Tlania
 Source2:        tlania.issue
@@ -17,6 +18,7 @@ Source3:        tlania.motd
 Source4:        branding-README.md
 Source5:        LICENSE
 Source6:        NOTICE
+Source7:        90-tlania.preset
 
 Requires:       epel-release
 
@@ -80,6 +82,7 @@ echo "Tlania %{version}" > %{buildroot}%{_sysconfdir}/tlania-release
 echo "%{version}" > %{buildroot}%{_sysconfdir}/dnf/vars/tlaniarelease
 install -D -p -m 0644 %{SOURCE5} %{buildroot}%{_licensedir}/%{name}/LICENSE
 install -D -p -m 0644 %{SOURCE6} %{buildroot}%{_licensedir}/%{name}/NOTICE
+install -D -p -m 0644 %{SOURCE7} %{buildroot}%{_presetdir}/90-tlania.preset
 
 %files
 %license %{_licensedir}/%{name}/LICENSE
@@ -90,6 +93,7 @@ install -D -p -m 0644 %{SOURCE6} %{buildroot}%{_licensedir}/%{name}/NOTICE
 %config(noreplace) %{_sysconfdir}/issue.d/tlania.issue
 %config(noreplace) %{_sysconfdir}/motd.d/tlania
 %config(noreplace) %{_sysconfdir}/dnf/vars/tlaniarelease
+%{_presetdir}/90-tlania.preset
 
 %files -n tlania
 
@@ -101,3 +105,4 @@ install -D -p -m 0644 %{SOURCE6} %{buildroot}%{_licensedir}/%{name}/NOTICE
 %changelog
 * Sat Nov 21 2026 Evert Daniel Romero Garrido <taniapbx@gmail.com> - 1.0-1
 - First release: tlania-release, tlania meta package, tlania-branding skeleton
+- 90-tlania.preset enables asterisk.service on fresh installs.

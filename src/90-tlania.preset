@@ -1,0 +1,3 @@
+# Services of a Tlania PBX enabled on fresh installs (systemd presets).
+# Units missing on the system are ignored by systemd.
+enable asterisk.service
