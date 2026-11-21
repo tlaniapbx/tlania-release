@@ -23,7 +23,8 @@ endgroup
 
 group "rpmbuild"
 src=$(mktemp -d)
-cp -p src/* LICENSE NOTICE "$src/"
+# src/branding/ holds the tlania-branding artwork; rpmbuild looks every source up flat
+cp -p $(find src -maxdepth 2 -type f) LICENSE NOTICE "$src/"
 if ! rpmbuild -ba --define "_sourcedir $src" "$spec" > "$out/build.log" 2>&1; then
     tail -60 "$out/build.log"; endgroup; die "rpmbuild failed (ci-out/build.log)"
 fi

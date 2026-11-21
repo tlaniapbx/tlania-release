@@ -12,7 +12,7 @@ respaldada por la AlmaLinux OS Foundation.
 |---|---|
 | `tlania-release` | `/etc/tlania-release` (`Tlania 0.1.0 alpha`), los repositorios dnf de Tlania (`/etc/yum.repos.d/tlania.repo`), la clave pública de firma (`/etc/pki/rpm-gpg/RPM-GPG-KEY-Tlania`), la variable dnf `tlaniarelease`, el aviso de la consola (`/etc/issue.d/tlania.issue`) y el mensaje de entrada (`/etc/motd.d/tlania`). `Requires: epel-release` |
 | `tlania` | Metapaquete: instala la central completa (Asterisk 24 LTS de `tlania-asterisk` y todos los componentes de Tlania) |
-| `tlania-branding` | Logotipos e imágenes de Tlania (`/usr/share/tlania/branding/`); por ahora solo el directorio, el arte llega en la fase 6 |
+| `tlania-branding` | Logotipos e imágenes de Tlania en `/usr/share/tlania/branding/`: logotipo (SVG y PNG, fondo claro y oscuro), símbolo (SVG y PNG de 32 a 512 px), indicador de carga, favicon, logotipo para reportes PDF y para plantillas de correo. Fuentes SVG y `render.sh` en `src/branding/` |
 
 `tlania-release` **no** reemplaza a `almalinux-release`: no tiene `Provides: system-release`
 ni `redhat-release` y no modifica `/etc/os-release`. El sistema operativo sigue siendo

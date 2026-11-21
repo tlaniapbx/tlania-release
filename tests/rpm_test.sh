@@ -120,9 +120,35 @@ grep -qx 'systemctl preset asterisk.service' "$st/calls" 2>/dev/null \
 meta_tx 2
 [ ! -s "$st/calls" ] && ok "upgrade of tlania: no preset (an admin's disable is kept)" || bad "upgrade: $(cat "$st/calls")"
 
-# --- tlania-branding skeleton
+# --- tlania-branding 
 rpm -qlp "$brand" | grep -qx /usr/share/tlania/branding/README.md && ok "branding README" || bad "branding README"
 rpm -qlp "$brand" | grep -qx /usr/share/tlania/branding && ok "branding dir owned" || bad "branding dir not owned"
+# --- tlania-branding artwork (T6.6): every size, valid image files, no third-party logo
+blist=$(rpm -qlp "$brand")
+bw=$work/branding; mkdir -p "$bw"
+(cd "$bw" && rpm2cpio "$brand" | cpio -idm --quiet) || bad "cannot unpack $brand"
+bd=$bw/usr/share/tlania/branding
+for f in tlania-wordmark.svg tlania-wordmark-light.svg tlania-mark.svg tlania-spinner.svg favicon.ico; do
+    grep -qx "/usr/share/tlania/branding/$f" <<<"$blist" && ok "branding ships $f" || bad "branding misses $f"
+done
+# PNG size from the IHDR chunk: png_size <file> -> "WxH"
+png_size() { od -An -tu1 -j16 -N8 "$1" | awk '{printf "%dx%d", $1*16777216+$2*65536+$3*256+$4, $5*16777216+$6*65536+$7*256+$8}'; }
+for s in 32 64 128 256 512; do
+    [ "$(png_size "$bd/tlania-mark-$s.png" 2>/dev/null)" = "${s}x$s" ] && ok "tlania-mark-$s.png is ${s}x$s" || bad "tlania-mark-$s.png size"
+done
+for h in 32 64 128; do
+    for v in tlania-wordmark tlania-wordmark-light; do
+        [ "$(png_size "$bd/$v-$h.png" 2>/dev/null)" = "$((h*4))x$h" ] && ok "$v-$h.png is $((h*4))x$h" || bad "$v-$h.png size"
+    done
+done
+[ "$(png_size "$bd/tlania-logo-pdf.png" 2>/dev/null)" = 600x150 ] && ok "PDF report logo 600x150" || bad "PDF report logo size"
+[ "$(png_size "$bd/tlania-logo-email.png" 2>/dev/null)" = 240x60 ] && ok "e-mail logo 240x60" || bad "e-mail logo size"
+[ "$(od -An -tx1 -N4 "$bd/favicon.ico" 2>/dev/null | tr -d ' ')" = 00000100 ] && ok "favicon.ico is an ICO" || bad "favicon.ico header"
+for f in "$bd"/*.svg; do
+    grep -q '<svg xmlns="http://www.w3.org/2000/svg"' "$f" && ! grep -qiE '<(script|image)|href=' "$f" \
+        && ok "$(basename "$f") is a self-contained SVG" || bad "$(basename "$f") not a self-contained SVG"
+done
+grep -rliE 'issabel|elastix|almalinux' "$bd"/*.svg >/dev/null && bad "an SVG names another product" || ok "no other product in the SVGs"
 
 echo "rpm_test: $pass passed, $fail failed"
 [ "$fail" = 0 ]
