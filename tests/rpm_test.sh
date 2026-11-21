@@ -17,6 +17,7 @@ done
 # The fingerprint pinned here is the Tlania release key (docs/release/key-rotation.md in
 # tlania-distro); change it only together with a key rotation.
 FPR=A6D248297AB2E6CEE70A5C5E755FC7779BC99E1A
+work=$(mktemp -d); trap 'rm -rf "$work"' EXIT
 
 # --- tlania-release: OS identity untouched (D1)
 prov=$(rpm -qp --provides "$rel")
@@ -35,6 +36,11 @@ grep -qx '/usr/lib/systemd/system-preset/90-tlania.preset' <<<"$files" && ok "sh
 grep -qx 'epel-release' <<<"$req" && ok "Requires epel-release" || bad "missing Requires epel-release"
 grep -q 'remi' <<<"$req" && bad "requires Remi" || ok "no Remi requires (D9)"
 
+pre=$work/preset; mkdir -p "$pre"
+(cd "$pre" && rpm2cpio "$rel" | cpio -idm --quiet ./usr/lib/systemd/system-preset/90-tlania.preset) 2>/dev/null
+grep -v '^[[:space:]]*#' "$pre/usr/lib/systemd/system-preset/90-tlania.preset" 2>/dev/null | grep -qx 'enable asterisk.service' \
+    && ok "90-tlania.preset: enable asterisk.service" || bad "90-tlania.preset does not enable asterisk.service"
+
 # --- tlania-release payload
 for f in /etc/tlania-release /etc/yum.repos.d/tlania.repo /etc/pki/rpm-gpg/RPM-GPG-KEY-Tlania \
          /etc/issue.d/tlania.issue /etc/motd.d/tlania /etc/dnf/vars/tlaniarelease; do
@@ -42,7 +48,6 @@ for f in /etc/tlania-release /etc/yum.repos.d/tlania.repo /etc/pki/rpm-gpg/RPM-G
 done
 cfg=$(rpm -qp --configfiles "$rel")
 grep -qx /etc/yum.repos.d/tlania.repo <<<"$cfg" && ok "tlania.repo is %config" || bad "tlania.repo not %config"
-work=$(mktemp -d); trap 'rm -rf "$work"' EXIT
 (cd "$work" && rpm2cpio "$rel" | cpio -idm --quiet) || bad "cannot unpack $rel"
 [ "$(cat "$work/etc/tlania-release" 2>/dev/null)" = "Tlania 1.0" ] && ok "/etc/tlania-release = Tlania 1.0" \
     || bad "/etc/tlania-release content: $(cat "$work/etc/tlania-release" 2>/dev/null)"
@@ -82,13 +87,35 @@ else
     bad "gpg not installed: fingerprint not checked"
 fi
 
-# --- tlania meta package
+# --- tlania meta package (/bin/sh in the expected list: interpreter of its %pre/%posttrans, provided by bash)
 mreq=$(rpm -qp --requires "$meta" | grep -v '^rpmlib(' | awk '{print $1}' | sort -u)
 diff <(sort -u "$here/expected-meta-requires.txt") <(printf '%s\n' "$mreq") >/dev/null \
     && ok "tlania Requires = tests/expected-meta-requires.txt" \
     || { bad "tlania Requires differ:"; diff <(sort -u "$here/expected-meta-requires.txt") <(printf '%s\n' "$mreq"); }
 grep -q 'remi' <<<"$mreq" && bad "meta requires Remi" || ok "meta: no Remi"
 [ -z "$(rpm -qlp "$meta" | grep -v '^(contains no files)$')" ] && ok "meta ships no files" || bad "meta ships files"
+
+# The preset only acts when tlania-asterisk's %systemd_post runs after tlania-release is on disk;
+# the meta package applies it once more at the end of its first install (%pre with $1 = 1
+# leaves a marker in /var/lib/rpm-state, %posttrans presets asterisk.service and removes it).
+# The scriptlets run here against a stub systemctl and a scratch rpm-state directory.
+scripts=$(rpm -qp --scripts "$meta")
+part() { awk -v h="$1" 'index($0, h " scriptlet")==1 {on=1; next} / scriptlet( |$)/ {on=0} on' <<<"$scripts"; }
+mpre=$(part preinstall); mpost=$(part posttrans)
+[ -n "$mpre" ] && [ -n "$mpost" ] && ok "meta has %pre and %posttrans" || bad "meta scriptlets missing"
+st=$work/state; mkdir -p "$st/bin" "$st/rpm-state"
+printf '#!/bin/sh\necho "systemctl $*" >> "%s/calls"\n' "$st" > "$st/bin/systemctl"; chmod +x "$st/bin/systemctl"
+meta_tx() { # <$1 of %pre>: one transaction of the meta package
+    rm -f "$st/calls"
+    PATH="$st/bin:$PATH" bash -c "${mpre//\/var\/lib\/rpm-state/$st/rpm-state}" pre "$1" >/dev/null 2>&1
+    PATH="$st/bin:$PATH" bash -c "${mpost//\/var\/lib\/rpm-state/$st/rpm-state}" posttrans 1 >/dev/null 2>&1
+}
+meta_tx 1
+grep -qx 'systemctl preset asterisk.service' "$st/calls" 2>/dev/null \
+    && ok "first install of tlania: systemctl preset asterisk.service" || bad "first install: $(cat "$st/calls" 2>/dev/null)"
+[ -z "$(ls -A "$st/rpm-state")" ] && ok "first install: rpm-state marker removed" || bad "marker left: $(ls -A "$st/rpm-state")"
+meta_tx 2
+[ ! -s "$st/calls" ] && ok "upgrade of tlania: no preset (an admin's disable is kept)" || bad "upgrade: $(cat "$st/calls")"
 
 # --- tlania-branding skeleton
 rpm -qlp "$brand" | grep -qx /usr/share/tlania/branding/README.md && ok "branding README" || bad "branding README"

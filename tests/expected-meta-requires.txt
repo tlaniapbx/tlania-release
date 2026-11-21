@@ -1,3 +1,4 @@
+/bin/sh
 issabel-agenda
 issabel-config_helpers
 issabel-control-panel

@@ -84,6 +84,23 @@ install -D -p -m 0644 %{SOURCE5} %{buildroot}%{_licensedir}/%{name}/LICENSE
 install -D -p -m 0644 %{SOURCE6} %{buildroot}%{_licensedir}/%{name}/NOTICE
 install -D -p -m 0644 %{SOURCE7} %{buildroot}%{_presetdir}/90-tlania.preset
 
+# tlania-asterisk's %%systemd_post applies the presets only if 90-tlania.preset is already on
+# disk, and rpm does not order tlania-release before it. The first install of the meta package
+# applies the asterisk preset once more at the end of the transaction (%%posttrans has no
+# install/upgrade argument: %%pre leaves the marker). Upgrades never re-enable it.
+%pre -n tlania
+if [ "$1" -eq 1 ]; then
+    mkdir -p /var/lib/rpm-state && touch /var/lib/rpm-state/tlania-first-install
+fi
+:
+
+%posttrans -n tlania
+if [ -e /var/lib/rpm-state/tlania-first-install ]; then
+    rm -f /var/lib/rpm-state/tlania-first-install
+    systemctl preset asterisk.service >/dev/null 2>&1 || :
+fi
+:
+
 %files
 %license %{_licensedir}/%{name}/LICENSE
 %license %{_licensedir}/%{name}/NOTICE
@@ -106,3 +123,6 @@ install -D -p -m 0644 %{SOURCE7} %{buildroot}%{_presetdir}/90-tlania.preset
 * Sat Nov 21 2026 Evert Daniel Romero Garrido <taniapbx@gmail.com> - 1.0-1
 - First release: tlania-release, tlania meta package, tlania-branding skeleton
 - 90-tlania.preset enables asterisk.service on fresh installs.
+- The first install of the tlania meta package applies the asterisk.service
+  preset at the end of the transaction: tlania-asterisk's %%systemd_post may
+  run before 90-tlania.preset is installed. Upgrades leave it alone.
