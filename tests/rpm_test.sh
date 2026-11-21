@@ -64,14 +64,14 @@ expect() {
     local got; got=$(ini "$repo" "$1" "$2")
     [ "$got" = "$3" ] && ok "[$1] $2=$3" || bad "[$1] $2: expected '$3', got '$got'"
 }
-expect tlania enabled 1
+expect tlania enabled 0
 expect tlania baseurl 'https://tlaniapbx.github.io/tlania-repo/el10/$basearch/'
 expect tlania gpgcheck 1
 expect tlania repo_gpgcheck 1
 expect tlania gpgkey file:///etc/pki/rpm-gpg/RPM-GPG-KEY-Tlania
 expect tlania-source enabled 0
 expect tlania-source baseurl 'https://tlaniapbx.github.io/tlania-repo/el10/SRPMS/'
-expect tlania-testing enabled 0
+expect tlania-testing enabled 1
 expect tlania-testing baseurl 'https://tlaniapbx.github.io/tlania-repo/el10/testing/$basearch/'
 for s in tlania-source tlania-testing; do
     expect "$s" gpgcheck 1; expect "$s" repo_gpgcheck 1

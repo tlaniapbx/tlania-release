@@ -159,6 +159,8 @@ fi
 - tlania-branding ships the Tlania artwork (T6.6): original wordmark (SVG,
   PNG 32/64/128 px high, dark and light), mark (SVG, PNG 32-512 px),
   loading spinner, favicon, PDF report logo and e-mail template logo.
+- tlania.repo: the alpha enables tlania-testing; the stable channel stays
+  disabled until the first non-alpha release (D21).
 
 * Sat Nov 21 2026 Evert Daniel Romero Garrido <taniapbx@gmail.com> - 1.0-1
 - First release: tlania-release, tlania meta package, tlania-branding skeleton
