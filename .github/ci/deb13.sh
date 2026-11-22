@@ -10,6 +10,7 @@
 #   .github/ci/deps   extra packages the tests need, one per line
 #   .github/ci/skip   tests that do not run here: "<path or dir/>  # reason" (they need
 #                     a live PBX, the lab VM or network access)
+#   .github/ci/prebuild executable that prepares a separate source tree (quilt packages)
 #   .github/ci/noinstall binary packages built and tested but not installed by the install step
 #                     (their dependencies come from other repositories, e.g. a metapackage)
 #   .github/ci/asroot tests that run as root ("<path>  # reason"): they check root-only
@@ -41,10 +42,22 @@ php -v 2>/dev/null | head -1 || echo "php: not installed (no php tests expected)
 endgroup
 
 group "Build binary packages"
-if ! dpkg-buildpackage -us -uc -b > "$out/build.log" 2>&1; then
+# .github/ci/prebuild (optional, executable): prepares a source tree that is not the
+# repository itself (a 3.0 (quilt) package with upstream orig tarballs, D41). It gets an
+# empty work directory as $1, may print progress on stderr, and prints on stdout the
+# directory to build in, which must hold debian/.
+build_dir=$top
+if [ -x .github/ci/prebuild ]; then
+    work=$(dirname "$top")/ci-src
+    mkdir -p "$work"
+    build_dir=$(.github/ci/prebuild "$work" | tail -1) || die ".github/ci/prebuild failed"
+    [ -d "$build_dir/debian" ] || die ".github/ci/prebuild: no debian/ in '$build_dir'"
+    echo "building in $build_dir (.github/ci/prebuild)"
+fi
+if ! (cd "$build_dir" && dpkg-buildpackage -us -uc -b) > "$out/build.log" 2>&1; then
     tail -40 "$out/build.log"; endgroup; die "dpkg-buildpackage failed (ci-out/build.log)"
 fi
-cp ../*.deb ../*.changes ../*.buildinfo "$out/"
+cp "$build_dir"/../*.deb "$build_dir"/../*.changes "$build_dir"/../*.buildinfo "$out/"
 ls -1 "$out"/*.deb
 endgroup
 
@@ -83,6 +96,8 @@ skipped() { local s; for s in $skip; do case "$1" in "./${s%/}"|"./${s%/}/"*) re
 tests=$(find . -path ./.git -prune -o -path ./ci-out -prune -o -type f \
     \( -name '*_test.php' -o -name '*_test.sh' -o -name 'check-*.sh' -o -name 'check_*.sh' \
        -o -name 'test_*.py' -o -name '*_test.lua' \) -print | sort)
+# the built packages, for tests that inspect them (dpkg-deb -c / -I, objdump)
+export TLANIA_DEB_DIR=$out
 pass=0; fail=0; nskip=0; failed=""
 for t in $tests; do
     if skipped "$t"; then nskip=$((nskip+1)); echo "SKIP $t"; continue; fi
@@ -93,7 +108,7 @@ for t in $tests; do
         *.lua) cmd="lua5.4 $t" ;;
     esac
     log="$out/test-$(echo "${t#./}" | tr '/' '_').log"
-    runas="sudo -u ci -H env HOME=/home/ci"
+    runas="sudo -u ci -H env HOME=/home/ci TLANIA_DEB_DIR=$out"
     case " $asroot " in *" ${t#./} "*) runas="" ;; esac
     if $runas timeout 600 $cmd > "$log" 2>&1; then
         pass=$((pass+1)); echo "PASS $t"; rm -f "$log"
