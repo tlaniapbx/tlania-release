@@ -1,9 +1,10 @@
 # Builds the .deb packages on Debian 13 and runs the repository tests (.github/ci/deb13.sh).
 # Same file in every Tlania component repository (the deb13 counterpart of el10.yml).
 #
-# Tests that read a sibling repository (../tlania-framework, ../tlania-email_admin) get it
-# through a read-only deploy key stored in the secrets TLANIA_FRAMEWORK_DEPLOY_KEY and
-# TLANIA_EMAIL_ADMIN_DEPLOY_KEY (only needed while the repositories are private). The
+# Tests that read a sibling repository (../tlania-framework, ../tlania-email_admin,
+# ../tlania-config_helpers) get it through a read-only deploy key stored in the secrets
+# TLANIA_FRAMEWORK_DEPLOY_KEY, TLANIA_EMAIL_ADMIN_DEPLOY_KEY and
+# TLANIA_CONFIG_HELPERS_DEPLOY_KEY (only needed while the repositories are private). The
 # sibling is checked out next to this one, as in the workspace, from the same branch name
 # as this run when it exists there, otherwise from main.
 name: Deb13 build and tests
@@ -37,6 +38,7 @@ jobs:
       BRANCH: ${{ github.head_ref || github.ref_name }}
       FRAMEWORK_KEY: ${{ secrets.TLANIA_FRAMEWORK_DEPLOY_KEY }}
       EMAIL_ADMIN_KEY: ${{ secrets.TLANIA_EMAIL_ADMIN_DEPLOY_KEY }}
+      CONFIG_HELPERS_KEY: ${{ secrets.TLANIA_CONFIG_HELPERS_DEPLOY_KEY }}
       DEBIAN_FRONTEND: noninteractive
     steps:
       # without git in the image, checkout downloads a tarball without .git and the tests
@@ -68,6 +70,8 @@ jobs:
           }
           sibling tlania-framework "$FRAMEWORK_KEY"
           sibling tlania-email_admin "$EMAIL_ADMIN_KEY"
+          # the platform layer (D42): tests of every repo load it from ../tlania-config_helpers
+          sibling tlania-config_helpers "$CONFIG_HELPERS_KEY"
       - name: Build .deb packages and run tests
         working-directory: ${{ github.event.repository.name }}
         run: bash .github/ci/deb13.sh
