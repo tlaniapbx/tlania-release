@@ -1,0 +1,27 @@
+tlania-release (0.1.0~alpha1) trixie; urgency=medium
+
+  * Native Debian packaging for Tlania 0.1.0 alpha on Debian 13 (T16.1,
+    D23, D24, D35): four binaries, tlania-release, tlania-archive-keyring,
+    tlania (metapackage) and tlania-branding. 0.1.0~alpha1 is the Debian
+    spelling of the last RPM release 0.1.0-0.1.alpha1 and sorts before the
+    final 0.1.0; the product version lives only here.
+  * tlania-archive-keyring: the existing release key (fingerprint
+    A6D2 4829 7AB2 E6CE E70A 5C5E 755F C777 9BC9 9E1A, confirmed for apt
+    3.0/sqv by the S-KEY spike) as a binary keyring for Signed-By.
+  * tlania-release: deb822 source tlania.sources (tlania-13-testing
+    enabled, tlania-13 and the source entries disabled, D21), APT pin
+    (o=Tlania 600, forky -1), /etc/dpkg/origins/tlania (Parent: Debian),
+    /etc/tlania-release generated from this version, banners with the D23
+    sentence. /etc/os-release and every file of base-files stay untouched.
+  * Update policy (T16.4, D46): unattended-upgrades installs Debian
+    security updates only and never reboots; needrestart restarts services
+    without prompts and never restarts asterisk.service.
+  * tlania: Depends on every Tlania component with its Debian name, on
+    unattended-upgrades and needrestart; Recommends roundcube, spamassassin
+    and certbot. No maintainer script (the EL10 systemd preset is dropped:
+    each package enables its own units).
+  * Dropped with the RPM line (kept at tag el10-final): tlania-release.spec,
+    tlania.repo, the dnf variable, the systemd preset and the EPEL
+    requirement.
+
+ -- Evert Daniel Romero Garrido <taniapbx@gmail.com>  Sat, 21 Nov 2026 20:00:00 +0000

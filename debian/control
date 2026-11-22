@@ -1,0 +1,86 @@
+Source: tlania-release
+Section: misc
+Priority: optional
+Maintainer: Evert Daniel Romero Garrido <taniapbx@gmail.com>
+Build-Depends: debhelper-compat (= 13), gnupg
+Standards-Version: 4.7.2
+Rules-Requires-Root: no
+Homepage: https://github.com/tlaniapbx/tlania-distro
+Vcs-Browser: https://github.com/tlaniapbx/tlania-release
+Vcs-Git: https://github.com/tlaniapbx/tlania-release.git -b debian13
+
+Package: tlania-release
+Architecture: all
+Multi-Arch: foreign
+Depends: tlania-archive-keyring, ${misc:Depends}
+Description: Tlania release file and package repository configuration
+ Release identity of Tlania, a PBX distribution based on Issabel:
+ /etc/tlania-release, the APT source of the Tlania repository (signed
+ metadata, testing channel enabled for the alpha), the APT pin that
+ prefers Tlania packages, the dpkg vendor file, the console and login
+ banners, and the update policy of a Tlania system (unattended security
+ updates only, no automatic reboot, Asterisk never restarted by
+ needrestart).
+ .
+ Tlania is distributed with Debian 13 packages; Tlania is not Debian and
+ is not endorsed by the Debian project. The operating system identity
+ files are left untouched.
+
+Package: tlania-archive-keyring
+Architecture: all
+Multi-Arch: foreign
+Depends: ${misc:Depends}
+Description: Tlania archive signing key
+ The public OpenPGP certificate that signs the metadata of the Tlania
+ package repository, installed as
+ /usr/share/keyrings/tlania-archive-keyring.pgp for the Signed-By field
+ of the Tlania APT source. It is not trusted for any other repository.
+
+Package: tlania
+Section: metapackages
+Architecture: all
+Depends: tlania-release (= ${binary:Version}),
+         tlania-branding (= ${binary:Version}),
+         tlania-archive-keyring,
+         tlania-asterisk,
+         tlania-framework,
+         tlania-framework-themes-extra,
+         tlania-firstboot,
+         tlania-config-helpers,
+         tlaniapbx,
+         tlania-pbx,
+         tlania-system,
+         tlania-security,
+         tlania-email-admin,
+         tlania-reports,
+         tlania-agenda,
+         tlania-endpointconfig2,
+         tlania-my-extension,
+         tlania-extras,
+         tlania-storage,
+         tlania-geoip,
+         tlania-packetbl,
+         tlania-portknock,
+         tlania-prosody-auth,
+         tlania-control-panel,
+         unattended-upgrades,
+         needrestart,
+         ${misc:Depends}
+Recommends: roundcube, spamassassin, certbot
+Description: complete Tlania PBX distribution (metapackage)
+ Installs the complete Tlania PBX: Asterisk 24 LTS (tlania-asterisk), the
+ web framework, the PBX engine, every Tlania module and the update policy
+ tools (unattended-upgrades, needrestart). The DAHDI hardware drivers are
+ optional and not installed by this package.
+
+Package: tlania-branding
+Architecture: all
+Multi-Arch: foreign
+Depends: ${misc:Depends}
+Description: Tlania artwork
+ Logos and artwork used by the Tlania web interface, reports and e-mail
+ templates, in /usr/share/tlania/branding: the Tlania logo (SVG and PNG,
+ for dark and light backgrounds), the square symbol (SVG and PNG from 32
+ to 512 pixels), the loading indicator, the browser icon, the PDF report
+ logo and the e-mail template logo. It contains no logo of the operating
+ system nor of the projects Tlania derives from.

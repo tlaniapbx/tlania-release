@@ -1,0 +1,4 @@
+# The pin only raises packages of origin Tlania to 600 (tlania-asterisk over a Debian
+# asterisk candidate) and refuses the next Debian release, which Tlania 0.1.0 does not
+# support. It is a conffile the administrator may change.
+package-installs-apt-preferences [etc/apt/preferences.d/tlania]

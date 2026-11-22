@@ -1,0 +1,26 @@
+needrestart
+tlania-agenda
+tlania-archive-keyring
+tlania-asterisk
+tlania-branding (= ${binary:Version})
+tlania-config-helpers
+tlania-control-panel
+tlania-email-admin
+tlania-endpointconfig2
+tlania-extras
+tlania-firstboot
+tlania-framework
+tlania-framework-themes-extra
+tlania-geoip
+tlania-my-extension
+tlania-packetbl
+tlania-pbx
+tlania-portknock
+tlania-prosody-auth
+tlania-release (= ${binary:Version})
+tlania-reports
+tlania-security
+tlania-storage
+tlania-system
+tlaniapbx
+unattended-upgrades

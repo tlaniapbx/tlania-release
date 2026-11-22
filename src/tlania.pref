@@ -1,0 +1,10 @@
+# Tlania packages win over any other candidate of the same name (for example tlania-asterisk
+# over a Debian asterisk), above the default priority 500 of the Debian archive.
+Package: *
+Pin: release o=Tlania
+Pin-Priority: 600
+
+# Tlania 0.1.0 supports Debian 13 only: never take packages from the next release.
+Package: *
+Pin: release n=forky
+Pin-Priority: -1

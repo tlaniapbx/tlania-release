@@ -10,6 +10,8 @@
 #   .github/ci/deps   extra packages the tests need, one per line
 #   .github/ci/skip   tests that do not run here: "<path or dir/>  # reason" (they need
 #                     a live PBX, the lab VM or network access)
+#   .github/ci/noinstall binary packages built and tested but not installed by the install step
+#                     (their dependencies come from other repositories, e.g. a metapackage)
 #   .github/ci/asroot tests that run as root ("<path>  # reason"): they check root-only
 #                     behaviour (the runner does not let a regular user use unshare -r)
 # Environment: Debian 13 ships PHP 8.4; a repository whose tests need php declares
@@ -55,8 +57,17 @@ endgroup
 
 group "Install the built packages"
 for deb in "$out"/*.deb; do echo "installing $(basename "$deb")"; done
-apt-get -y -qq install "$out"/*.deb || die "install of the built .deb packages"
+# .github/ci/noinstall: binary packages built and tested but not installed here (their
+# dependencies come from other repositories, e.g. a metapackage)
+noinst=$(nocomment .github/ci/noinstall | awk '{print $1}' | xargs)
+debs=""
 for deb in "$out"/*.deb; do
+    pkg=$(basename "$deb"); pkg=${pkg%%_*}
+    case " $noinst " in *" $pkg "*) echo "not installed: $pkg (.github/ci/noinstall)"; continue ;; esac
+    debs="$debs $deb"
+done
+apt-get -y -qq install $debs || die "install of the built .deb packages"
+for deb in $debs; do
     pkg=$(basename "$deb"); pkg=${pkg%%_*}
     dpkg-query -W -f='${Package} ${Version} ${Status}\n' "$pkg" || die "$pkg not installed after install step"
 done

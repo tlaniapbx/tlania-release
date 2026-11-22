@@ -1,4 +1,5 @@
+
 Tlania 0.1.0 alpha, central telefónica basada en Issabel. Prueba de concepto: no apta para producción.
-Tlania se distribuye con paquetes de AlmaLinux OS 10; Tlania no es AlmaLinux OS ni está
-respaldada por la AlmaLinux OS Foundation.
+Tlania se distribuye con paquetes de Debian 13; Tlania no es Debian ni está respaldada por el
+proyecto Debian.
 

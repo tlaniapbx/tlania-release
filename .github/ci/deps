@@ -1,0 +1,5 @@
+# extra packages of the tests (.github/ci/deb13.sh)
+gnupg                # deb_test.sh: keyring fingerprint and packets; throwaway signing key
+apt-utils            # apt_integration_test.sh: apt-ftparchive for the local repositories
+unattended-upgrades  # update_policy_test.sh: the real tool reads the drop-in
+needrestart          # update_policy_test.sh: the real tool reads the drop-in

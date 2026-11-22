@@ -1,0 +1,40 @@
+#!/usr/bin/make -f
+# tlania-release: four Architecture: all binaries, nothing to compile. The repository
+# tests run in CI (.github/ci/deb13.sh) on the built packages, not during the build.
+
+include /usr/share/dpkg/pkg-info.mk
+
+# /etc/tlania-release is derived from the changelog version so the two cannot drift:
+# 0.1.0~alpha1 -> "Tlania 0.1.0 alpha", 0.1.0 -> "Tlania 0.1.0" (contract of T14.1).
+PRODUCT := $(shell echo '$(DEB_VERSION_UPSTREAM)' | sed -E 's/~(alpha|beta|rc)[0-9]*$$/ \1/')
+
+%:
+	dh $@
+
+override_dh_auto_build:
+	mkdir -p build/gnupg
+	chmod 700 build/gnupg
+	# binary OpenPGP keyring for Signed-By (public certificate only)
+	gpg --homedir build/gnupg --batch --dearmor < src/tlania-archive-keyring.asc \
+		> build/tlania-archive-keyring.pgp
+	echo 'Tlania $(PRODUCT)' > build/tlania-release
+	cp src/branding-README.md build/README.md
+
+override_dh_auto_test:
+	:
+
+override_dh_auto_clean:
+	rm -rf build
+
+execute_after_dh_install:
+	install -D -m 0644 build/tlania-release debian/tlania-release/etc/tlania-release
+	# not a dpkg conffile: ucf places it from the template (debian/tlania-release.ucf), so a
+	# local channel switch survives upgrades without a conffile prompt
+	install -D -m 0644 src/tlania.sources debian/tlania-release/usr/share/tlania-release/tlania.sources
+	install -D -m 0644 src/tlania.pref debian/tlania-release/etc/apt/preferences.d/tlania
+	install -D -m 0644 src/tlania.origins debian/tlania-release/etc/dpkg/origins/tlania
+	install -D -m 0644 src/tlania.issue debian/tlania-release/etc/issue.d/tlania.issue
+	install -D -m 0644 src/tlania.motd debian/tlania-release/etc/motd.d/tlania
+	install -D -m 0644 src/52tlania-unattended-upgrades \
+		debian/tlania-release/etc/apt/apt.conf.d/52tlania-unattended-upgrades
+	install -D -m 0644 src/50-tlania.conf debian/tlania-release/etc/needrestart/conf.d/50-tlania.conf

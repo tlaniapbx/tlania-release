@@ -1,0 +1,2 @@
+tests/apt_integration_test.sh  # installs, upgrades, removes and purges packages; runs apt-get update
+tests/update_policy_test.sh    # installs and purges tlania-release; runs unattended-upgrade as root

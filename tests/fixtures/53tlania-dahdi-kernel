@@ -1,0 +1,5 @@
+// Shipped by tlania-dahdi-dkms, not by tlania-release (D46): it exists exactly when the DAHDI
+// kernel modules are installed. A kernel update installed unattended would leave DAHDI
+// without modules for the running kernel until DKMS rebuilds them, so kernel packages are
+// left to the administrator.
+Unattended-Upgrade::Package-Blacklist { "linux-image"; "linux-headers"; };
