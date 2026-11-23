@@ -1,98 +1,99 @@
-# tlania-release
+<p align="center">
+  <img src="docs/images/tlania-logo.webp" alt="Logotipo oficial de Tlania: Tania junto al emblema de la T, la pirámide y la serpiente emplumada" width="360">
+</p>
 
-Paquetes de versión de Tlania, una distribución de central telefónica (PBX) basada en Issabel,
-construida sobre Debian 13 "trixie" (amd64).
+<h1 align="center">Tlania Release</h1>
+
+<p align="center">
+  <strong>La identidad de Tlania y la puerta a sus actualizaciones.</strong><br>
+  Parte de <strong>Tlania</strong> · Basado en <strong>Issabel 5</strong> · Software libre<br>
+  <strong>Versión 0.1.0-alpha.2 (alfa)</strong>
+</p>
+
+> **Versión alfa.** Tlania está en su primera etapa pública de pruebas: ya funciona de punta a
+> punta, pero todavía puede cambiar y tener errores. Recomendamos probarla en equipos de prueba
+> y no en una central que esté dando servicio. Los comentarios y reportes de errores son
+> bienvenidos.
+
+<p align="center">
+  <img src="docs/images/cenefa-greca-escalonada-01.webp" alt="" width="820">
+</p>
+
+## ¿Qué es?
+
+**Tlania Release** reúne los paquetes que hacen de un Debian 13 un sistema Tlania: la versión,
+la imagen de la marca, la fuente de actualizaciones firmada y el paquete que instala la central
+completa de una sola vez.
+
+## ¿Qué incluye?
+
+- **El paquete `tlania`:** instala la central completa (Asterisk 24 LTS y todos los componentes
+  de Tlania).
+- **Actualizaciones firmadas:** la fuente de paquetes de Tlania con su clave de firma, con un
+  canal de pruebas y un canal estable.
+- **Política de actualizaciones prudente:** el sistema instala solo las actualizaciones de
+  seguridad de Debian por su cuenta; los paquetes de Tlania cambian cuando el administrador lo
+  decide, y la telefonía nunca se reinicia sola (no se cortan llamadas).
+- **La imagen de Tlania:** logotipos, símbolo, favicon y el aviso de bienvenida de la consola.
+
+## Dentro de Tlania
+
+Se instala con cualquier sistema Tlania. Desde la consola web se cambia de canal (pruebas o
+estable) y se aplican las actualizaciones. El sistema operativo sigue siendo Debian 13 sin
+cambios.
+
+Como todo Tlania, habla español de México de serie: los mensajes de voz que escuchan quienes
+llaman los pone **Tania**, la mascota del proyecto (ver [tlania-sounds-es-mx](https://github.com/tlaniapbx/tlania-sounds-es-mx)).
+
+## Cómo obtenerlo
+
+Viene incluido en Tlania. Se instala con la **imagen de instalación (ISO)** o con la
+**instalación por red** sobre un Debian 13 recién instalado; las instrucciones, descargas y el
+manual del usuario están en [tlania-distro](https://github.com/tlaniapbx/tlania-distro). Una vez instalado se administra desde el
+navegador y se mantiene al día con las actualizaciones del sistema.
+
+## Sobre qué funciona
+
+Tlania usa una base moderna y con soporte a largo plazo: **Debian 13**, **Asterisk 24 LTS**,
+**PHP 8.4** y **MariaDB**.
+
+Tlania sigue [Versionado Semántico](https://semver.org/lang/es/): la versión actual es una alfa
+y **1.0.0** será la primera estable; los detalles están en el README de
+[tlania-distro](https://github.com/tlaniapbx/tlania-distro#versiones).
+
+## El proyecto Tlania
+
+Tlania Release es una de las piezas del proyecto, que vive en [github.com/tlaniapbx](https://github.com/tlaniapbx): la consola
+web ([tlaniaPBX](https://github.com/tlaniapbx/tlaniaPBX)), los módulos (reportes, seguridad, correo, sistema y más), el motor de
+telefonía, las voces de Tania y la distribución completa con su instalador y su manual
+([tlania-distro](https://github.com/tlaniapbx/tlania-distro)).
+
+Licencia
+----
+
+GPL-3.0 o posterior (`LICENSE`, `debian/copyright`); linaje en `NOTICE`. Tlania está basada en
+Issabel 5 (y antes Elastix).
 
 Tlania se distribuye con paquetes de Debian 13; Tlania no es Debian ni está respaldada por el
 proyecto Debian.
 
-## Paquetes
+Aviso sobre terceros
+----
 
-Un único paquete fuente nativo (`debian/`, formato `3.0 (native)`, versión `0.1.0~alpha2`, que
-se ordena antes de la `0.1.0` final) genera cuatro paquetes binarios, todos `Architecture: all`:
+Todos los nombres de productos y empresas son marcas comerciales™ o marcas registradas® de sus
+respectivos titulares; su uso no implica afiliación ni respaldo. ASTERISK y DAHDI son marcas
+registradas de Digium, Inc.
 
-| Paquete | Contenido |
-|---|---|
-| `tlania-archive-keyring` | La clave pública de firma del repositorio en `/usr/share/keyrings/tlania-archive-keyring.pgp` (OpenPGP binario, solo material público), para el campo `Signed-By`. Sin scripts de mantenimiento; no instala nada en `/etc/apt/trusted.gpg.d` |
-| `tlania-release` | `/etc/tlania-release` (`Tlania 0.1.0 alpha`, generado a partir de la versión de `debian/changelog`), la fuente APT `/etc/apt/sources.list.d/tlania.sources` (deb822), la preferencia APT `/etc/apt/preferences.d/tlania`, el archivo de proveedor `/etc/dpkg/origins/tlania` (`Parent: Debian`), el aviso de la consola (`/etc/issue.d/tlania.issue`), el mensaje de entrada (`/etc/motd.d/tlania`) y la política de actualizaciones (ver abajo). `Depends: tlania-archive-keyring, ucf` |
-| `tlania` | Metapaquete: instala la central completa (Asterisk 24 LTS de `tlania-asterisk`, todos los componentes de Tlania, `unattended-upgrades` y `needrestart`). Recomienda `roundcube`, `spamassassin` y `certbot`. No instala DAHDI (opcional). Lista de dependencias: `tests/expected-meta-depends.txt` |
-| `tlania-branding` | Logotipos e imágenes de Tlania en `/usr/share/tlania/branding/`: logotipo (SVG y PNG, fondo claro y oscuro), símbolo (SVG y PNG de 32 a 512 px), indicador de carga, favicon, logotipo para reportes PDF y para plantillas de correo. Fuentes SVG y `render.sh` en `src/branding/` |
+Créditos
+----
 
-`tlania-release` **no** toca la identidad del sistema operativo: no instala ni desvía
-`/etc/os-release`, `/etc/debian_version`, `/etc/issue`, `/etc/motd`, `/etc/dpkg/origins/default`
-ni `/etc/apt/sources.list`. `dpkg-vendor --query Vendor` sigue devolviendo `Debian`; el sistema
-operativo sigue siendo Debian 13 sin cambios.
+Tlania está basada en [Issabel 5](https://www.issabel.org/) y es software de código abierto.
+Este repositorio conserva las licencias y los avisos de copyright del software original.
 
-## Canales
+Tlania es desarrollada por **Evert Daniel Romero Garrido**
+([taniapbx@gmail.com](mailto:taniapbx@gmail.com)).
 
-`/etc/apt/sources.list.d/tlania.sources` tiene tres estrofas, todas con
-`URIs: https://tlaniapbx.github.io/tlania-repo/debian`, `Components: main` y
-`Signed-By: /usr/share/keyrings/tlania-archive-keyring.pgp`:
-
-| Estrofa (`Suites:`) | Tipo | Habilitada | Uso |
-|---|---|---|---|
-| `tlania-13-testing` | `deb` | sí | Canal de pruebas: la versión alfa 0.1.0 se publica solo aquí (D21) |
-| `tlania-13` | `deb` | no | Canal estable: vacío hasta la primera versión que no sea alfa |
-| `tlania-13-testing` | `deb-src` | no | Paquetes fuente |
-
-Para cambiar de canal se edita `Enabled:` en la estrofa correspondiente (lo mismo que hace la
-página de actualizaciones de la interfaz web). El archivo lo coloca `ucf` y no es un conffile de
-dpkg: una actualización de `tlania-release` conserva los cambios locales sin preguntar, también
-con `DEBIAN_FRONTEND=noninteractive`. `apt remove tlania-release` deja la fuente y la preferencia;
-`apt purge tlania-release` las borra.
-
-La preferencia `/etc/apt/preferences.d/tlania` da prioridad 600 al origen `Tlania` (por encima
-del 500 de Debian, para que `tlania-asterisk` gane a cualquier candidato `asterisk`) y -1 a
-`forky`, la siguiente versión de Debian, que Tlania 0.1.0 no admite.
-
-## Política de actualizaciones
-
-| Archivo | Efecto |
-|---|---|
-| `/etc/apt/apt.conf.d/52tlania-unattended-upgrades` | `unattended-upgrades` instala solo las actualizaciones de seguridad de Debian (`origin=Debian,codename=${distro_codename}-security,label=Debian-Security`), sin reinicio automático. Los paquetes de Tlania solo cambian cuando el administrador actualiza (interfaz web o `apt`). El `50unattended-upgrades` de Debian no se modifica |
-| `/etc/needrestart/conf.d/50-tlania.conf` | `needrestart` reinicia los servicios afectados sin preguntar y nunca reinicia `asterisk.service` (cortaría las llamadas en curso); el `needrestart.conf` de Debian no se modifica |
-
-La exclusión del kernel para sistemas con DAHDI (`/etc/apt/apt.conf.d/53tlania-dahdi-kernel`,
-copia de referencia en `tests/fixtures/`) la instala el paquete `tlania-dahdi-dkms`, no
-`tlania-release`: así existe exactamente cuando DAHDI está instalado.
-
-## Clave de firma
-
-    Tlania Release Signing Key (https://github.com/tlaniapbx/tlania-distro)
-    Huella: A6D2 4829 7AB2 E6CE E70A  5C5E 755F C777 9BC9 9E1A
-    Primaria RSA-4096 (solo certificación, vence 2031-11-20)
-    Subclave de firma RSA-4096 F612 2142 67D8 87A1 4FCB  03FA 8FB5 7350 DD0C F4F7 (vence 2028-11-20)
-
-La clave pública armada está en `src/tlania-archive-keyring.asc`; el paquete la convierte a
-binario con `gpg --dearmor` al compilar. Las firmas de `InRelease` y `Release.gpg` son SHA-512
-(apt 3.0 las verifica con `sqv`). La clave primaria se guarda fuera de línea; el procedimiento
-de rotación está en `tlania-distro/docs/release/key-rotation.md`.
-
-## Compilar y probar
-
-Igual que la integración continua (`.github/workflows/deb13.yml`), en un contenedor `debian:13`
-y sobre una copia (el script cambia el propietario del directorio padre y deja archivos de
-compilación junto al repositorio):
-
-    tmp=$(mktemp -d); cp -a . "$tmp/tlania-release"
-    sudo docker run --rm -v "$tmp":/w -w /w/tlania-release debian:13 bash .github/ci/deb13.sh
-
-Compila los paquetes con `dpkg-buildpackage`, ejecuta lintian (los errores fallan), instala los
-paquetes y corre las pruebas de `tests/`; deja los `.deb`, el registro de compilación y el
-informe de lintian en `ci-out/`.
-
-| Prueba | Qué comprueba |
-|---|---|
-| `tests/deb_test.sh` | Contenido y permisos de cada `.deb` (`dpkg-deb -c`), identidad (D23), campos de la fuente deb822 y de la preferencia, huella y paquetes de la clave, dependencias del metapaquete, imágenes de `tlania-branding`. Con `TLANIA_SIGNED_FIXTURE=<dir>` verifica además con `sqv` un `InRelease` firmado con la clave real |
-| `tests/apt_integration_test.sh` | Como root: instalación, `apt-get update` contra un repositorio `file:` firmado con una clave desechable, prioridades 600/-1, `dpkg-vendor`, reinstalación, cambio de canal que sobrevive a una actualización, `remove` y `purge` |
-| `tests/update_policy_test.sh` | Como root: `apt-config dump`, `unattended-upgrade --dry-run -d` con y sin el archivo de DAHDI, `needrestart -b`, `remove` y `purge` |
-| `tests/systemd/needrestart_effect.sh` | Fuera de la CI, en un contenedor `tlania/base:deb13` con systemd: un servicio con el binario reemplazado se reinicia solo y `asterisk.service` no (instrucciones en la cabecera del script) |
-
-La línea RPM de AlmaLinux 10 (`tlania-release.spec`, `tlania.repo`) se conserva en la etiqueta
-`el10-final`.
-
-## Créditos y licencia
-
-Tlania está basada en Issabel (y antes Elastix). Modernización y distribución Tlania:
-Evert Daniel Romero Garrido. Licencia GPLv3 o posterior (`LICENSE`, `debian/copyright`); linaje
-en `NOTICE`.
+Para agilizar su construcción, el proyecto se apoyó en **Claude Opus 5.5** a través de
+**Claude Code**, como asistente en: la actualización del código, la adaptación a la plataforma
+actual, el empaquetado, las pruebas automáticas, la revisión de seguridad, el instalador, la
+migración desde Issabel 5 y la documentación.
