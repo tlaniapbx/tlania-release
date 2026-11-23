@@ -21,7 +21,8 @@ done
 # The fingerprint pinned here is the Tlania release key (docs/release/key-rotation.md in
 # tlania-distro); change it only together with a key rotation.
 FPR=A6D248297AB2E6CEE70A5C5E755FC7779BC99E1A
-# Repository base URL until T16.2 records the hosting decision (one constant).
+# Repository base URL: GitHub Pages of tlaniapbx/tlania-repo (D36, docs/release/repository.md in
+# tlania-distro; owner tlaniapbx since FX-41). One constant, also the contract with release.yml.
 BASE=https://tlaniapbx.github.io/tlania-repo
 KEYRING=/usr/share/keyrings/tlania-archive-keyring.pgp
 D23_ES='Tlania se distribuye con paquetes de Debian 13; Tlania no es Debian ni está respaldada por el proyecto Debian.'
@@ -152,6 +153,10 @@ grep -qx 'Vendor: Tlania' "$o" && ok "origins Vendor: Tlania" || bad "origins Ve
 grep -qx 'Parent: Debian' "$o" && ok "origins Parent: Debian" || bad "origins Parent"
 grep -qx 'Vendor-URL: https://github.com/tlaniapbx/tlania-distro' "$o" && ok "origins Vendor-URL" || bad "origins Vendor-URL"
 grep -qx 'Bugs: https://github.com/tlaniapbx/tlania-distro/issues' "$o" && ok "origins Bugs" || bad "origins Bugs"
+# FX-41: the official home is tlaniapbx; no installed file may point at the old owner
+grep -rlI 'tlaniapbx' "$r/etc" "$r/usr/share/tlania-release" 2>/dev/null | grep -q . \
+    && bad "an installed file still names tlaniapbx: $(grep -rlI tlaniapbx "$r/etc" "$r/usr/share/tlania-release" | xargs)" \
+    || ok "no installed configuration file names tlaniapbx"
 
 # --- deb822 sources: stanza <suite> <type> -> fields of the stanza selected by Types and Suites
 src=$r/usr/share/tlania-release/tlania.sources

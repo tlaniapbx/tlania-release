@@ -1,3 +1,15 @@
+tlania-release (0.1.0~alpha2) trixie; urgency=medium
+
+  * The official home moves to github.com/tlaniapbx (FX-41): the three
+    stanzas of tlania.sources point at
+    https://tlaniapbx.github.io/tlania-repo/debian and
+    /etc/dpkg/origins/tlania names https://github.com/tlaniapbx/tlania-distro
+    (Vendor-URL, Bugs). Same contract as the release workflow of
+    tlania-distro, which now publishes to tlaniapbx/tlania-repo. The
+    product string stays Tlania 0.1.0 alpha.
+
+ -- Evert Daniel Romero Garrido <taniapbx@gmail.com>  Sun, 22 Nov 2026 18:00:00 +0000
+
 tlania-release (0.1.0~alpha1) trixie; urgency=medium
 
   * Native Debian packaging for Tlania 0.1.0 alpha on Debian 13 (T16.1,

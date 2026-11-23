@@ -8,7 +8,7 @@ proyecto Debian.
 
 ## Paquetes
 
-Un único paquete fuente nativo (`debian/`, formato `3.0 (native)`, versión `0.1.0~alpha1`, que
+Un único paquete fuente nativo (`debian/`, formato `3.0 (native)`, versión `0.1.0~alpha2`, que
 se ordena antes de la `0.1.0` final) genera cuatro paquetes binarios, todos `Architecture: all`:
 
 | Paquete | Contenido |
