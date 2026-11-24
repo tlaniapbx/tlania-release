@@ -153,10 +153,11 @@ grep -qx 'Vendor: Tlania' "$o" && ok "origins Vendor: Tlania" || bad "origins Ve
 grep -qx 'Parent: Debian' "$o" && ok "origins Parent: Debian" || bad "origins Parent"
 grep -qx 'Vendor-URL: https://github.com/tlaniapbx/tlania-distro' "$o" && ok "origins Vendor-URL" || bad "origins Vendor-URL"
 grep -qx 'Bugs: https://github.com/tlaniapbx/tlania-distro/issues' "$o" && ok "origins Bugs" || bad "origins Bugs"
-# FX-41: the official home is tlaniapbx; no installed file may point at the old owner
-grep -rlI 'tlaniapbx' "$r/etc" "$r/usr/share/tlania-release" 2>/dev/null | grep -q . \
-    && bad "an installed file still names tlaniapbx: $(grep -rlI tlaniapbx "$r/etc" "$r/usr/share/tlania-release" | xargs)" \
-    || ok "no installed configuration file names tlaniapbx"
+# FX-41: the official home is tlaniapbx; every github owner named by an installed file is tlaniapbx
+bad_owner=$(grep -rhoIE 'github\.(com|io)/[A-Za-z0-9-]+|[A-Za-z0-9-]+\.github\.io' "$r/etc" "$r/usr/share/tlania-release" 2>/dev/null \
+    | grep -vE '^(github\.(com|io)/tlaniapbx|tlaniapbx\.github\.io)$' | sort -u | xargs)
+[ -z "$bad_owner" ] && ok "every GitHub owner in the installed files is tlaniapbx" \
+    || bad "an installed file names another GitHub owner: $bad_owner"
 
 # --- deb822 sources: stanza <suite> <type> -> fields of the stanza selected by Types and Suites
 src=$r/usr/share/tlania-release/tlania.sources
