@@ -1,3 +1,14 @@
+tlania-release (0.1.0~alpha3) trixie; urgency=medium
+
+  * tlania-archive-keyring: the signing key carries a single UID with the
+    project home, "Tlania Release Signing Key
+    (https://github.com/tlaniapbx/tlania-distro)" (FX-44); the old UID is
+    removed. Primary key A6D248297AB2E6CEE70A5C5E755FC7779BC99E1A and signing
+    subkey F612214267D887A14FCB03FA8FB57350DD0CF4F7 are unchanged, so every
+    existing signature still verifies.
+
+ -- Evert Daniel Romero Garrido <taniapbx@gmail.com>  Mon, 23 Nov 2026 22:00:00 +0000
+
 tlania-release (0.1.0~alpha2) trixie; urgency=medium
 
   * The official home moves to github.com/tlaniapbx (FX-41): the three
