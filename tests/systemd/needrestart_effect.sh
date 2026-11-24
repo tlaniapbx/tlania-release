@@ -17,7 +17,9 @@ ok()  { pass=$((pass+1)); echo "PASS $*"; }
 bad() { fail=$((fail+1)); echo "FAIL $*"; }
 [ "$(id -u)" = 0 ] || { echo "FAIL: run as root"; exit 1; }
 [ "$(ps -o comm= -p 1)" = systemd ] || { echo "FAIL: systemd is not PID 1"; exit 1; }
-[ -f /.dockerenv ] || [ -f /run/.containerenv ] || { echo "FAIL: refusing to run outside a throwaway container"; exit 1; }
+# a throwaway container, or the reverted QEMU from-zero builder (lab/run-from-zero-qemu.sh marks it)
+[ -f /.dockerenv ] || [ -f /run/.containerenv ] || [ -f /run/tlania-throwaway-builder ] ||
+    { echo "FAIL: refusing to run outside a throwaway container or builder"; exit 1; }
 export DEBIAN_FRONTEND=noninteractive
 pick() { ls "$dir"/"$1"_[0-9]*_all.deb 2>/dev/null | sort -V | tail -1; }
 rel=$(pick tlania-release); key=$(pick tlania-archive-keyring); brand=$(pick tlania-branding)

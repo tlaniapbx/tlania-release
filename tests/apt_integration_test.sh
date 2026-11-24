@@ -16,7 +16,9 @@ pass=0; fail=0
 ok()  { pass=$((pass+1)); echo "PASS $*"; }
 bad() { fail=$((fail+1)); echo "FAIL $*"; }
 [ "$(id -u)" = 0 ] || { echo "FAIL: run as root in a throwaway debian:13 container"; exit 1; }
-[ -f /.dockerenv ] || [ -f /run/.containerenv ] || { echo "FAIL: refusing to run outside a throwaway container"; exit 1; }
+# a throwaway container, or the reverted QEMU from-zero builder (lab/run-from-zero-qemu.sh marks it)
+[ -f /.dockerenv ] || [ -f /run/.containerenv ] || [ -f /run/tlania-throwaway-builder ] ||
+    { echo "FAIL: refusing to run outside a throwaway container or builder"; exit 1; }
 export DEBIAN_FRONTEND=noninteractive
 for t in apt-ftparchive gpg dpkg-vendor; do
     command -v $t >/dev/null || { echo "FAIL: $t missing (.github/ci/deps: apt-utils gnupg; dpkg-dev)"; exit 1; }
