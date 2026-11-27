@@ -107,19 +107,21 @@ fi
 rlist=$(files "$rel")
 for f in /usr/share/tlania-release/tlania.sources /etc/apt/preferences.d/tlania /etc/tlania-release \
          /etc/issue.d/tlania.issue /etc/motd.d/tlania /etc/dpkg/origins/tlania \
-         /etc/apt/apt.conf.d/52tlania-unattended-upgrades /etc/needrestart/conf.d/50-tlania.conf; do
+         /etc/apt/apt.conf.d/52tlania-unattended-upgrades /etc/needrestart/conf.d/50-tlania.conf \
+         /etc/apt/listchanges.conf.d/tlania.conf; do
     m=$(awk -v f="$f" '$2==f {print $1}' <<<"$rlist")
     [ "$m" = "-rw-r--r--" ] && ok "tlania-release ships $f (0644)" || bad "tlania-release $f: mode '${m:-missing}'"
 done
 # nothing else under /etc: no dnf leftovers, no system preset, no DAHDI kernel snippet (D46)
 extra=$(awk '$2 ~ /^\/etc\// && $2 !~ /\/$/ {print $2}' <<<"$rlist" | grep -vxE \
-    '/etc/apt/preferences.d/tlania|/etc/tlania-release|/etc/issue.d/tlania.issue|/etc/motd.d/tlania|/etc/dpkg/origins/tlania|/etc/apt/apt.conf.d/52tlania-unattended-upgrades|/etc/needrestart/conf.d/50-tlania.conf')
+    '/etc/apt/preferences.d/tlania|/etc/tlania-release|/etc/issue.d/tlania.issue|/etc/motd.d/tlania|/etc/dpkg/origins/tlania|/etc/apt/apt.conf.d/52tlania-unattended-upgrades|/etc/needrestart/conf.d/50-tlania.conf|/etc/apt/listchanges.conf.d/tlania.conf')
 [ -z "$extra" ] && ok "tlania-release ships no other file under /etc" || bad "unexpected files: $(xargs <<<"$extra")"
 grep -q 'system-preset\|yum.repos.d\|rpm-gpg\|53tlania-dahdi' <<<"$rlist" && bad "tlania-release ships an EL10 or DAHDI file" \
     || ok "no EL10 leftovers and no DAHDI kernel snippet"
 conff=$(cat "$work/ctl-tlania-release/conffiles" 2>/dev/null)
 for f in /etc/tlania-release /etc/apt/preferences.d/tlania /etc/dpkg/origins/tlania /etc/issue.d/tlania.issue \
-         /etc/motd.d/tlania /etc/apt/apt.conf.d/52tlania-unattended-upgrades /etc/needrestart/conf.d/50-tlania.conf; do
+         /etc/motd.d/tlania /etc/apt/apt.conf.d/52tlania-unattended-upgrades /etc/needrestart/conf.d/50-tlania.conf \
+         /etc/apt/listchanges.conf.d/tlania.conf; do
     grep -qx "$f" <<<"$conff" && ok "$f is a conffile" || bad "$f is not a conffile"
 done
 # tlania.sources is placed by ucf, not by dpkg: a plain conffile edited by the channel switch
@@ -220,6 +222,13 @@ grep -qF '$nrconf{override_rc}->{qr(^asterisk\.service$)} = 0;' "$nr" && ok "nee
 if command -v perl >/dev/null; then
     perl -c "$nr" >/dev/null 2>&1 && ok "needrestart drop-in parses (perl -c)" || bad "needrestart drop-in: perl -c"
 fi
+# FX-113: apt-listchanges (tasksel standard) never fetches changelogs over the network: its
+# hourly apt-listchanges.timer otherwise runs "apt-get changelog" for every package without a
+# local changelog (queries to metadata.ftp-master.debian.org, T19.3 egress)
+lc=$r/etc/apt/listchanges.conf.d/tlania.conf
+[ "$(grep -v '^[#;]' "$lc" 2>/dev/null | grep -v '^[[:space:]]*$' | xargs)" = "[apt] no_network=true" ] \
+    && ok "apt-listchanges drop-in: [apt] no_network=true, nothing else" \
+    || bad "apt-listchanges drop-in: $(grep -v '^[#;]' "$lc" 2>/dev/null | xargs)"
 cat "$work"/ctl-tlania-release/{preinst,postinst,prerm,postrm} 2>/dev/null | grep -qE 'systemctl|update-rc\.d|deb-systemd' \
     && bad "tlania-release maintainer scripts touch services" || ok "tlania-release maintainer scripts do not touch services"
 

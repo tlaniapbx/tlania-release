@@ -6,6 +6,13 @@ tlania-release (0.1.0~alpha3) trixie; urgency=medium
     removed. Primary key A6D248297AB2E6CEE70A5C5E755FC7779BC99E1A and signing
     subkey F612214267D887A14FCB03FA8FB57350DD0CF4F7 are unchanged, so every
     existing signature still verifies.
+  * tlania-release ships /etc/apt/listchanges.conf.d/tlania.conf with
+    [apt] no_network=true (FX-113). apt-listchanges, pulled in by the
+    tasksel standard task, enables apt-listchanges.timer (hourly); its
+    service runs populate_database, which called "apt-get changelog" for
+    every installed package without a local changelog and queried
+    metadata.ftp-master.debian.org, against the T19.3 egress rule. Local
+    changelogs and NEWS files are still shown on upgrades.
 
  -- Evert Daniel Romero Garrido <taniapbx@gmail.com>  Mon, 23 Nov 2026 22:00:00 +0000
 

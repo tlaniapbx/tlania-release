@@ -38,3 +38,5 @@ execute_after_dh_install:
 	install -D -m 0644 src/52tlania-unattended-upgrades \
 		debian/tlania-release/etc/apt/apt.conf.d/52tlania-unattended-upgrades
 	install -D -m 0644 src/50-tlania.conf debian/tlania-release/etc/needrestart/conf.d/50-tlania.conf
+	install -D -m 0644 src/tlania.listchanges.conf \
+		debian/tlania-release/etc/apt/listchanges.conf.d/tlania.conf

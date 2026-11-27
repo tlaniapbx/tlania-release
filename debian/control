@@ -20,7 +20,7 @@ Description: Tlania release file and package repository configuration
  prefers Tlania packages, the dpkg vendor file, the console and login
  banners, and the update policy of a Tlania system (unattended security
  updates only, no automatic reboot, Asterisk never restarted by
- needrestart).
+ needrestart, no changelog downloads by apt-listchanges).
  .
  Tlania is distributed with Debian 13 packages; Tlania is not Debian and
  is not endorsed by the Debian project. The operating system identity
