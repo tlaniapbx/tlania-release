@@ -14,7 +14,7 @@ tlania-release (0.1.0~alpha3) trixie; urgency=medium
     metadata.ftp-master.debian.org, against the T19.3 egress rule. Local
     changelogs and NEWS files are still shown on upgrades.
 
- -- Evert Daniel Romero Garrido <taniapbx@gmail.com>  Mon, 23 Nov 2026 22:00:00 +0000
+ -- Evert Daniel Romero Garrido <tlaniapbx@gmail.com>  Mon, 23 Nov 2026 22:00:00 +0000
 
 tlania-release (0.1.0~alpha2) trixie; urgency=medium
 
@@ -26,7 +26,7 @@ tlania-release (0.1.0~alpha2) trixie; urgency=medium
     tlania-distro, which now publishes to tlaniapbx/tlania-repo. The
     product string stays Tlania 0.1.0 alpha.
 
- -- Evert Daniel Romero Garrido <taniapbx@gmail.com>  Sun, 22 Nov 2026 18:00:00 +0000
+ -- Evert Daniel Romero Garrido <tlaniapbx@gmail.com>  Sun, 22 Nov 2026 18:00:00 +0000
 
 tlania-release (0.1.0~alpha1) trixie; urgency=medium
 
@@ -54,4 +54,4 @@ tlania-release (0.1.0~alpha1) trixie; urgency=medium
     tlania.repo, the dnf variable, the systemd preset and the EPEL
     requirement.
 
- -- Evert Daniel Romero Garrido <taniapbx@gmail.com>  Sat, 21 Nov 2026 20:00:00 +0000
+ -- Evert Daniel Romero Garrido <tlaniapbx@gmail.com>  Sat, 21 Nov 2026 20:00:00 +0000
