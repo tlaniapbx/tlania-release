@@ -1,0 +1,33 @@
+version = 1
+
+# Only files without an SPDX header or .license sidecar are matched
+# (precedence = "closest": in-file tags and sidecars win). Evidence:
+# COPYRIGHT.md, debian/copyright ("Files: *" and "Files: src/branding/*").
+
+[[annotations]]
+path = [
+  ".github/**", ".gitignore", ".gitleaks.toml", "CONTRIBUTING.md", "COPYRIGHT.md",
+  "LICENSE", "NOTICE", "README.md", "SECURITY.md", "THIRD_PARTY.md",
+  "debian/**", "docs/legal/**", "src/branding-README.md", "tests/**",
+]
+precedence = "closest"
+SPDX-FileCopyrightText = [
+  "2026 Evert Daniel Romero Garrido",
+  "Issabel Foundation and contributors",
+  "PaloSanto Solutions S.A.",
+]
+SPDX-License-Identifier = "GPL-3.0-or-later"
+
+# debian/copyright "Files: src/branding/*": original Tlania artwork.
+[[annotations]]
+path = "src/branding/**"
+precedence = "closest"
+SPDX-FileCopyrightText = "2026 Evert Daniel Romero Garrido"
+SPDX-License-Identifier = "GPL-3.0-or-later"
+
+# COPYRIGHT.md: declared owner, license not determined.
+[[annotations]]
+path = "docs/images/**"
+precedence = "closest"
+SPDX-FileCopyrightText = "NOASSERTION"
+SPDX-License-Identifier = "LicenseRef-Tlania-Unresolved"

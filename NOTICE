@@ -10,3 +10,11 @@ endorsed by the Debian project.
 
 Every component keeps its original license texts and copyright headers; see the
 LICENSE, COPYING, NOTICE and THIRD_PARTY.md files of each repository.
+
+Acknowledgements
+- Issabel Foundation and contributors (Issabel), PaloSanto Solutions S.A. (Elastix), FreePBX
+  (the FreePBX 2.x lineage of issabelPBX) and the Asterisk project (Sangoma Technologies and
+  contributors).
+- Copyright holders per component are in COPYRIGHT.md; THIRD_PARTY.md lists third-party items.
+
+Tlania PBX is an independent open source project based on Issabel 5. It is not affiliated with, sponsored by or endorsed by Issabel Foundation, PaloSanto Solutions, FreePBX, Sangoma, Debian or the other upstream projects.
