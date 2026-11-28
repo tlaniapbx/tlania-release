@@ -1,4 +1,8 @@
 #!/bin/bash
+# Copyright (C) 2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
+#
+# SPDX-FileCopyrightText: 2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
+# SPDX-License-Identifier: GPL-3.0-or-later
 # Effect of the needrestart policy of tlania-release (T16.4, D46) on a system with systemd as
 # PID 1: after a noninteractive package operation, a service running a replaced binary is
 # restarted automatically, asterisk.service is not, and nothing waits for an answer.

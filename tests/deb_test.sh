@@ -1,4 +1,8 @@
 #!/bin/bash
+# Copyright (C) 2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
+#
+# SPDX-FileCopyrightText: 2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
+# SPDX-License-Identifier: GPL-3.0-or-later
 # Metadata and payload of the built tlania-release, tlania-archive-keyring, tlania (meta) and
 # tlania-branding .deb packages (T16.1, T16.4 files).
 # D23: the OS stays unmodified Debian underneath: no binary ships or diverts an OS identity

@@ -1,3 +1,10 @@
+<!--
+  Copyright (C) 2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
+
+  SPDX-FileCopyrightText: 2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
+  SPDX-License-Identifier: GPL-3.0-or-later
+-->
+
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Loading">
   <!-- Tlania loading indicator: a gold arc turning around the mark. Part of tlania-branding, GPL-3.0-or-later. -->
   <circle cx="32" cy="32" r="26" fill="none" stroke="#12505a" stroke-opacity=".18" stroke-width="6"/>

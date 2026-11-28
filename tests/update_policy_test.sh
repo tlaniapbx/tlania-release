@@ -1,4 +1,8 @@
 #!/bin/bash
+# Copyright (C) 2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
+#
+# SPDX-FileCopyrightText: 2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
+# SPDX-License-Identifier: GPL-3.0-or-later
 # Update policy of an installed Tlania system (T16.4, D26, D46): the drop-ins of tlania-release
 # for unattended-upgrades and needrestart, read by the real tools of Debian 13.
 # Runs as root in a throwaway debian:13 container (.github/ci/asroot) with unattended-upgrades

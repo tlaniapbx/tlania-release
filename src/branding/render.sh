@@ -1,4 +1,8 @@
 #!/bin/sh
+# Copyright (C) 2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
+#
+# SPDX-FileCopyrightText: 2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
+# SPDX-License-Identifier: GPL-3.0-or-later
 # Regenerates the raster Tlania artwork from the SVG masters in this directory.
 # Needs rsvg-convert (librsvg) and ImageMagick 7 (magick). Run from any directory.
 set -eu

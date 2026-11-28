@@ -1,4 +1,8 @@
 #!/bin/bash
+# Copyright (C) 2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
+#
+# SPDX-FileCopyrightText: 2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
+# SPDX-License-Identifier: GPL-3.0-or-later
 # End-to-end life cycle of tlania-archive-keyring + tlania-release on a Debian 13 system
 # (T16.1). Runs as root in a throwaway debian:13 container (.github/ci/asroot), never on a
 # real system: it installs, upgrades, removes and purges packages.
