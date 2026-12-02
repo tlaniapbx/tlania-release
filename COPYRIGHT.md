@@ -1,4 +1,4 @@
-# Copyright - tlania-release
+# Copyright
 
 Este documento no constituye asesoría legal ni una certificación de cumplimiento legal. Los datos
 provienen de `debian/copyright`, de `NOTICE`, de `README.md` y de `src/branding-README.md`; los
