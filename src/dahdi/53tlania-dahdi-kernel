@@ -1,5 +1,5 @@
-// Shipped by tlania-dahdi, not by tlania-release (D46): it exists exactly when the DAHDI
-// kernel modules are installed. A kernel update installed unattended would leave DAHDI
-// without modules for the new kernel until DKMS builds them, so kernel packages are left
-// to the administrator (apt upgrade, then reboot once "dkms status" lists the new kernel).
+// Lo entrega tlania-dahdi, no tlania-release: existe exactamente cuando los módulos del kernel
+// de DAHDI están instalados. Una actualización del kernel instalada de forma desatendida dejaría a DAHDI
+// sin módulos para el nuevo kernel hasta que DKMS los construya, por lo que los paquetes del kernel se dejan
+// al administrador (apt upgrade y luego reiniciar cuando "dkms status" liste el nuevo kernel).
 Unattended-Upgrade::Package-Blacklist { "linux-image"; "linux-headers"; };

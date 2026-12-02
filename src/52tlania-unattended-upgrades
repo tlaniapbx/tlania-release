@@ -1,7 +1,7 @@
-// Tlania update policy (T16.4). The stock 50unattended-upgrades is not edited: this file
-// sorts after it and replaces its origin list. Only Debian security updates are installed
-// unattended; Tlania packages change only when the administrator updates them (web GUI or
-// apt). Nothing reboots by itself.
+// Política de actualizaciones de Tlania. El 50unattended-upgrades original no se edita: este archivo
+// se ordena después de él y reemplaza su lista de orígenes. Solo las actualizaciones de seguridad de Debian se instalan
+// de forma desatendida; los paquetes de Tlania cambian solo cuando el administrador los actualiza (interfaz web o
+// apt). Nada se reinicia por sí solo.
 #clear Unattended-Upgrade::Origins-Pattern;
 Unattended-Upgrade::Origins-Pattern {
         "origin=Debian,codename=${distro_codename}-security,label=Debian-Security";

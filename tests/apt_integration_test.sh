@@ -3,16 +3,16 @@
 #
 # SPDX-FileCopyrightText: 2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
 # SPDX-License-Identifier: GPL-3.0-or-later
-# End-to-end life cycle of tlania-archive-keyring + tlania-release on a Debian 13 system
-# (T16.1). Runs as root in a throwaway debian:13 container (.github/ci/asroot), never on a
-# real system: it installs, upgrades, removes and purges packages.
+# Ciclo de vida de extremo a extremo de tlania-archive-keyring + tlania-release en un sistema Debian 13.
+# Se ejecuta como root en un contenedor debian:13 desechable (.github/ci/asroot), nunca en un
+# sistema real: instala, actualiza, elimina y purga paquetes.
 #
-# Local file: repositories are built with apt-ftparchive and signed with a throwaway key
-# generated here; the built packages are repacked with only two changes (the keyring file
-# holds the throwaway certificate, the URIs point at the local repository), so the dpkg/ucf
-# life cycle is the one of the real packages. The real release key is checked by
-# deb_test.sh (fingerprint) and against a signed fixture outside CI.
-# Usage: apt_integration_test.sh [dir-with-debs]   (default: ci-out/)
+# Archivo local: los repositorios se construyen con apt-ftparchive y se firman con una llave desechable
+# generada aquí; los paquetes construidos se reempaquetan con solo dos cambios (el archivo del llavero
+# contiene el certificado desechable, los URIs apuntan al repositorio local), de modo que el ciclo de vida
+# de dpkg/ucf es el de los paquetes reales. La llave de lanzamiento real se verifica con
+# deb_test.sh (huella) y contra un fixture firmado fuera de CI.
+# Uso: apt_integration_test.sh [directorio-con-debs]   (predeterminado: ci-out/)
 set -uo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 dir=$(cd "${1:-$here/../ci-out}" && pwd)
@@ -20,7 +20,7 @@ pass=0; fail=0
 ok()  { pass=$((pass+1)); echo "PASS $*"; }
 bad() { fail=$((fail+1)); echo "FAIL $*"; }
 [ "$(id -u)" = 0 ] || { echo "FAIL: run as root in a throwaway debian:13 container"; exit 1; }
-# a throwaway container, or the reverted QEMU from-zero builder (lab/run-from-zero-qemu.sh marks it)
+# un contenedor desechable, o el constructor QEMU desde cero revertido (lab/run-from-zero-qemu.sh lo marca)
 [ -f /.dockerenv ] || [ -f /run/.containerenv ] || [ -f /run/tlania-throwaway-builder ] ||
     { echo "FAIL: refusing to run outside a throwaway container or builder"; exit 1; }
 export DEBIAN_FRONTEND=noninteractive
@@ -35,7 +35,7 @@ PIN=/etc/apt/preferences.d/tlania
 ORIG=/etc/dpkg/origins/tlania
 KEYRING=/usr/share/keyrings/tlania-archive-keyring.pgp
 
-# _apt must read the local repositories: a world-readable scratch directory, removed at exit
+# _apt debe poder leer los repositorios locales: un directorio temporal legible por todos, que se elimina al salir
 work=$(mktemp -d /var/tmp/tlania-apt-test.XXXXXX); chmod 755 "$work"
 cleanup() {
     dpkg --purge tlania tlania-release tlania-archive-keyring >/dev/null 2>&1
@@ -44,11 +44,11 @@ cleanup() {
     rm -rf "$work"
 }
 trap cleanup EXIT
-# the CI runner installs every built package first: start from a system without them
+# el ejecutor de CI instala primero todos los paquetes construidos: se parte de un sistema sin ellos
 dpkg --purge tlania tlania-release tlania-branding tlania-archive-keyring >/dev/null 2>&1
 rm -f /etc/apt/sources.list.d/tlania.sources*
 
-# --- throwaway signing key (never the release key)
+# --- llave de firma desechable (nunca la llave de lanzamiento)
 export GNUPGHOME=$work/gnupg; mkdir -m 700 "$GNUPGHOME"
 gpg --batch --quiet --passphrase '' --quick-gen-key 'Tlania test key (throwaway) <test@invalid>' ed25519 sign 1d 2>/dev/null \
     || { echo "FAIL: cannot generate the throwaway key"; exit 1; }
@@ -69,7 +69,7 @@ repo() {
     mkdir -p "$bin"
     (cd "$root" && apt-ftparchive packages "pool/$suite" > "dists/$suite/main/binary-amd64/Packages")
     gzip -9nk "$bin/Packages"
-    # generated outside the tree: apt-ftparchive would hash a Release already in it
+    # generado fuera del árbol: apt-ftparchive calcularía el hash de un Release que ya estuviera en él
     apt-ftparchive -o APT::FTPArchive::Release::Origin="$3" -o APT::FTPArchive::Release::Label="$4" \
         -o APT::FTPArchive::Release::Suite="$suite" -o APT::FTPArchive::Release::Codename="$suite" \
         -o APT::FTPArchive::Release::Architectures=amd64 -o APT::FTPArchive::Release::Components=main \
@@ -80,11 +80,11 @@ repo() {
 }
 fix tlania-fixture 1.0 "$work/tlania/pool/tlania-13-testing"
 repo "$work/tlania" tlania-13-testing Tlania Tlania
-# the next Debian release (forky) as seen by apt, with a higher version of the same name
+# la siguiente versión de Debian (forky) vista por apt, con una versión superior del mismo nombre
 fix tlania-fixture 2.0 "$work/forky/pool/forky"
 repo "$work/forky" forky Debian Debian
 
-# --- repack <deb> <out> <version>: test keyring and local URIs, nothing else changes
+# --- repack <deb> <salida> <versión>: llavero de prueba y URIs locales, nada más cambia
 repack() {
     local d; d=$(mktemp -d "$work/repack.XXXX")
     dpkg-deb -R "$1" "$d"
@@ -99,13 +99,13 @@ v=$(dpkg-deb -f "$rel" Version)
 repack "$key" "$work/keyring.deb" "$v"
 repack "$rel" "$work/release.deb" "$v"
 repack "$rel" "$work/release-next.deb" "${v}+next1"
-# the next version ships a different tlania.sources (an upgrade that changes the file)
+# la siguiente versión incluye un tlania.sources distinto (una actualización que cambia el archivo)
 d=$(mktemp -d "$work/next.XXXX"); dpkg-deb -R "$work/release-next.deb" "$d"
 echo '# changed by the next version' >> "$d/usr/share/tlania-release/tlania.sources"
 (cd "$d" && find . -path ./DEBIAN -prune -o -type f -print | sed 's#^\./##' | sort | xargs md5sum > DEBIAN/md5sums)
 dpkg-deb -b --root-owner-group "$d" "$work/release-next.deb" >/dev/null
 
-# update_ok <label>: apt-get update exits 0 and prints no W:/E: line
+# update_ok <etiqueta>: apt-get update termina con 0 y no imprime ninguna línea W:/E:
 update_ok() {
     local out; out=$(apt-get update 2>&1 </dev/null); local rc=$?
     if [ $rc = 0 ] && ! grep -qE '^(W|E|Err):' <<<"$out"; then ok "$1: apt-get update exit 0, no warning"
@@ -123,7 +123,7 @@ grep -q "file:$work/tlania tlania-13-testing InRelease" <<<"$LAST_UPDATE" && ok 
     || bad "testing suite not fetched"
 grep -q ' tlania-13 ' <<<"$LAST_UPDATE" && bad "disabled tlania-13 stanza was fetched" || ok "tlania-13 stanza stays disabled"
 
-# --- pins: o=Tlania 600, n=forky -1 (fixture suite added with its own Signed-By)
+# --- preferencias: o=Tlania 600, n=forky -1 (suite de fixture agregada con su propio Signed-By)
 cat > /etc/apt/sources.list.d/tlania-fixture-forky.sources <<EOF
 Types: deb
 URIs: file:$work/forky
@@ -140,7 +140,7 @@ cand=$(apt-cache policy tlania-fixture | awk '/Candidate:/{print $2}')
 [ "$cand" = 1.0 ] && ok "candidate comes from Tlania, never from forky (1.0 over 2.0)" || bad "candidate: $cand"
 rm -f /etc/apt/sources.list.d/tlania-fixture-forky.sources
 
-# --- dpkg vendor (D23)
+# --- vendor de dpkg
 [ "$(dpkg-vendor --vendor tlania --query Parent 2>/dev/null)" = Debian ] && ok "dpkg-vendor --vendor tlania: Parent Debian" \
     || bad "dpkg-vendor Parent: $(dpkg-vendor --vendor tlania --query Parent 2>&1)"
 [ "$(dpkg-vendor --query Vendor 2>/dev/null)" = Debian ] && ok "dpkg-vendor --query Vendor still Debian" \
@@ -150,13 +150,13 @@ for f in /etc/os-release /etc/debian_version /etc/issue /etc/motd /etc/dpkg/orig
 done
 [ -z "$(dpkg-divert --list | grep -i tlania)" ] && ok "no diversion by a Tlania package" || bad "Tlania diversions"
 
-# --- re-install of the same version changes nothing
+# --- reinstalar la misma versión no cambia nada
 before=$(md5sum "$SRC" "$PIN" "$ORIG" /etc/tlania-release)
 out=$(apt-get install -y --reinstall "$work/release.deb" 2>&1 </dev/null) && ok "re-install exit 0" || { bad "re-install"; tail -5 <<<"$out"; }
 [ "$(md5sum "$SRC" "$PIN" "$ORIG" /etc/tlania-release)" = "$before" ] && ok "re-install: files unchanged" || bad "re-install changed files"
 compgen -G '/etc/apt/sources.list.d/tlania.sources.*' >/dev/null && bad "re-install left a ucf/dpkg side file" || ok "re-install: no side file"
 
-# --- channel switch (what the T14.2 helper does) survives an upgrade that changes the file
+# --- el cambio de canal (lo que hace el ayudante de cambio de canal) sobrevive a una actualización que cambia el archivo
 cp "$SRC" "$work/sources.before"
 sed -i -e '/^Suites: tlania-13-testing$/,/^Enabled:/ s/^Enabled: yes/Enabled: no/' \
        -e '/^Suites: tlania-13$/,/^Enabled:/ s/^Enabled: no/Enabled: yes/' "$SRC"
@@ -168,10 +168,10 @@ grep -qiE 'conffile prompt|What would you like to do' <<<"$out" && bad "upgrade 
 [ "$(dpkg-query -W -f='${Version}' tlania-release)" = "${v}+next1" ] && ok "tlania-release upgraded" || bad "not upgraded"
 [ "$(grep '^Enabled:' "$SRC" | xargs)" = "$switched" ] && ok "upgrade kept the administrator's Enabled: values" \
     || bad "upgrade lost the switch: $(grep '^Enabled:' "$SRC" | xargs)"
-# back to the shipped channel for the rest of the test
+# de vuelta al canal entregado para el resto de la prueba
 cp "$work/sources.before" "$SRC"
 
-# --- remove keeps the configuration, purge deletes it
+# --- remove conserva la configuración, purge la elimina
 apt-get remove -y tlania-release >/dev/null 2>&1 </dev/null && ok "remove exit 0" || bad "remove"
 [ -f "$SRC" ] && [ -f "$PIN" ] && ok "remove: tlania.sources and the pin stay" || bad "remove deleted configuration"
 update_ok "after remove"

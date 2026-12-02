@@ -1,12 +1,12 @@
-# Tlania package repository (APT, deb822 format). The repository metadata (InRelease) is
-# signed with the Tlania release key, fingerprint A6D2 4829 7AB2 E6CE E70A  5C5E 755F C777 9BC9 9E1A,
-# installed by the tlania-archive-keyring package. The operating system packages come from
-# the Debian mirrors; Tlania does not mirror them.
+# Repositorio de paquetes de Tlania (APT, formato deb822). Los metadatos del repositorio (InRelease) están
+# firmados con la llave de lanzamiento de Tlania, huella A6D2 4829 7AB2 E6CE E70A  5C5E 755F C777 9BC9 9E1A,
+# instalada por el paquete tlania-archive-keyring. Los paquetes del sistema operativo provienen de
+# los espejos de Debian; Tlania no los replica.
 #
-# Tlania 0.1.0 alpha (proof of concept) is published only in tlania-13-testing; the stable
-# suite tlania-13 stays disabled and empty until the first non-alpha release (D21).
-# A channel is switched by changing "Enabled:" in its stanza; upgrades of tlania-release
-# keep local changes to this file.
+# Tlania 0.1.0 alpha (prueba de concepto) se publica solo en tlania-13-testing; la suite
+# estable tlania-13 permanece deshabilitada y vacía hasta el primer lanzamiento que no sea alpha (D21).
+# Un canal se cambia modificando "Enabled:" en su estrofa; las actualizaciones de tlania-release
+# conservan los cambios locales de este archivo.
 
 Types: deb
 URIs: https://tlaniapbx.github.io/tlania-repo/debian

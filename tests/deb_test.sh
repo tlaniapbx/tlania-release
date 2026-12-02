@@ -3,14 +3,14 @@
 #
 # SPDX-FileCopyrightText: 2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
 # SPDX-License-Identifier: GPL-3.0-or-later
-# Metadata and payload of the built tlania-release, tlania-archive-keyring, tlania (meta) and
-# tlania-branding .deb packages (T16.1, T16.4 files).
-# D23: the OS stays unmodified Debian underneath: no binary ships or diverts an OS identity
-# file, and no package name, description or vendor field calls itself Debian.
-# Usage: deb_test.sh [dir-with-debs]   (default: ci-out/)
-# Optional: TLANIA_SIGNED_FIXTURE=<dir> holding an InRelease (and Release + Release.gpg) signed
-# with the real release key; the shipped keyring must verify it with sqv. Release
-# signatures cannot be produced in CI (the key lives offline), so CI skips that block.
+# Metadatos y contenido de los paquetes .deb construidos tlania-release, tlania-archive-keyring, tlania (meta) y
+# tlania-branding.
+# El sistema operativo sigue siendo Debian sin modificar: ningún binario entrega ni desvía un archivo de
+# identidad del sistema operativo, y ningún nombre de paquete, descripción o campo de proveedor se llama a sí mismo Debian.
+# Uso: deb_test.sh [directorio-con-debs]   (predeterminado: ci-out/)
+# Opcional: TLANIA_SIGNED_FIXTURE=<dir> con un InRelease (y Release + Release.gpg) firmado
+# con la llave de lanzamiento real; el llavero entregado debe verificarlo con sqv. Las
+# firmas de Release no se pueden producir en CI (la llave vive fuera de línea), por lo que CI omite ese bloque.
 set -uo pipefail
 here=$(cd "$(dirname "$0")" && pwd)
 dir=${1:-$here/../ci-out}
@@ -22,24 +22,24 @@ rel=$(pick tlania-release); key=$(pick tlania-archive-keyring); meta=$(pick tlan
 for v in rel key meta brand; do
     [ -n "${!v}" ] && [ -f "${!v}" ] || { echo "FAIL: $v .deb not found in $dir"; exit 1; }
 done
-# The fingerprint pinned here is the Tlania release key (docs/release/key-rotation.md in
-# tlania-distro); change it only together with a key rotation.
+# La huella fijada aquí es la llave de lanzamiento de Tlania (docs/release/key-rotation.md en
+# tlania-distro); cámbiela solo junto con una rotación de llaves.
 FPR=A6D248297AB2E6CEE70A5C5E755FC7779BC99E1A
-# Repository base URL: GitHub Pages of tlaniapbx/tlania-repo (D36, docs/release/repository.md in
-# tlania-distro; owner tlaniapbx since FX-41). One constant, also the contract with release.yml.
+# URL base del repositorio: GitHub Pages de tlaniapbx/tlania-repo (docs/release/repository.md en
+# tlania-distro). Una sola constante, que también es el contrato con release.yml.
 BASE=https://tlaniapbx.github.io/tlania-repo
 KEYRING=/usr/share/keyrings/tlania-archive-keyring.pgp
 D23_ES='Tlania se distribuye con paquetes de Debian 13; Tlania no es Debian ni está respaldada por el proyecto Debian.'
 D23_EN='Tlania is distributed with Debian 13 packages; Tlania is not Debian and is not endorsed by the Debian project.'
 work=$(mktemp -d); trap 'rm -rf "$work"' EXIT
 
-# files <deb>: "<mode> <path>" per entry, directories with a trailing slash, no leading "."
+# files <deb>: "<modo> <ruta>" por entrada, directorios con una diagonal final, sin "." inicial
 files() { dpkg-deb -c "$1" | awk '{p=$6; sub(/^\./,"",p); print $1, p}'; }
 paths() { files "$1" | awk '{print $2}'; }
 field() { dpkg-deb -f "$1" "$2"; }
 ver=$(field "$rel" Version)
 
-# --- identity: every binary, D23 (port of the D1 block)
+# --- identidad: todos los binarios
 for deb in "$rel" "$key" "$meta" "$brand"; do
     p=$(field "$deb" Package)
     for f in /etc/os-release /usr/lib/os-release /etc/debian_version /etc/issue /etc/motd \
@@ -50,7 +50,7 @@ for deb in "$rel" "$key" "$meta" "$brand"; do
         || ok "$p ships nothing under /etc/apt/trusted.gpg.d"
     [ "$(field "$deb" Architecture)" = all ] && ok "$p is Architecture: all" || bad "$p architecture"
     [ "$(field "$deb" Version)" = "$ver" ] && ok "$p version $ver" || bad "$p version $(field "$deb" Version)"
-    # the D23 sentence is the one place a description may name Debian
+    # la oración de Debian es el único lugar donde una descripción puede nombrar a Debian
     desc=$(field "$deb" Description | sed -e 's/^ \.$//' -e 's/^ //' | tr '\n' ' ' | tr -s ' ')
     desc=${desc//"$D23_EN"/}
     for f in Package Vendor Maintainer; do
@@ -66,7 +66,7 @@ done
 [ "$(dpkg --compare-versions "$ver" lt 0.1.0 && echo y)" = y ] && ok "version $ver sorts before 0.1.0" \
     || bad "version $ver does not sort before the final 0.1.0"
 
-# --- tlania-archive-keyring: one binary public keyring, nothing else, no maintainer script
+# --- tlania-archive-keyring: un llavero público binario, nada más, sin script de mantenedor
 klist=$(files "$key" | grep -v '/$' | grep -v ' /usr/share/doc/')
 [ "$(awk '{print $2}' <<<"$klist")" = "$KEYRING" ] && ok "keyring package ships only $KEYRING (+ doc)" \
     || bad "keyring package payload: $(awk '{print $2}' <<<"$klist" | xargs)"
@@ -107,7 +107,7 @@ else
     echo "SKIP signed InRelease fixture (TLANIA_SIGNED_FIXTURE not set; signing is offline)"
 fi
 
-# --- tlania-release payload (D23, T16.1, T16.4)
+# --- contenido de tlania-release
 rlist=$(files "$rel")
 for f in /usr/share/tlania-release/tlania.sources /etc/apt/preferences.d/tlania /etc/tlania-release \
          /etc/issue.d/tlania.issue /etc/motd.d/tlania /etc/dpkg/origins/tlania \
@@ -116,7 +116,7 @@ for f in /usr/share/tlania-release/tlania.sources /etc/apt/preferences.d/tlania 
     m=$(awk -v f="$f" '$2==f {print $1}' <<<"$rlist")
     [ "$m" = "-rw-r--r--" ] && ok "tlania-release ships $f (0644)" || bad "tlania-release $f: mode '${m:-missing}'"
 done
-# nothing else under /etc: no dnf leftovers, no system preset, no DAHDI kernel snippet (D46)
+# nada más bajo /etc: sin restos de dnf, sin preset del sistema, sin fragmento del kernel de DAHDI
 extra=$(awk '$2 ~ /^\/etc\// && $2 !~ /\/$/ {print $2}' <<<"$rlist" | grep -vxE \
     '/etc/apt/preferences.d/tlania|/etc/tlania-release|/etc/issue.d/tlania.issue|/etc/motd.d/tlania|/etc/dpkg/origins/tlania|/etc/apt/apt.conf.d/52tlania-unattended-upgrades|/etc/needrestart/conf.d/50-tlania.conf|/etc/apt/listchanges.conf.d/tlania.conf')
 [ -z "$extra" ] && ok "tlania-release ships no other file under /etc" || bad "unexpected files: $(xargs <<<"$extra")"
@@ -128,9 +128,9 @@ for f in /etc/tlania-release /etc/apt/preferences.d/tlania /etc/dpkg/origins/tla
          /etc/apt/listchanges.conf.d/tlania.conf; do
     grep -qx "$f" <<<"$conff" && ok "$f is a conffile" || bad "$f is not a conffile"
 done
-# tlania.sources is placed by ucf, not by dpkg: a plain conffile edited by the channel switch
-# (T14.2) makes the next upgrade stop at a conffile prompt (observed: "end of file on stdin
-# at conffile prompt" under DEBIAN_FRONTEND=noninteractive)
+# tlania.sources lo coloca ucf, no dpkg: un conffile simple editado por el cambio de canal
+# hace que la siguiente actualización se detenga en la pregunta del conffile (observado: "end of file on stdin
+# at conffile prompt" con DEBIAN_FRONTEND=noninteractive)
 grep -q 'tlania.sources' <<<"$conff" && bad "tlania.sources is a dpkg conffile" || ok "tlania.sources is not a dpkg conffile"
 pi=$work/ctl-tlania-release/postinst; pr=$work/ctl-tlania-release/postrm
 grep -qE 'ucf +"?/usr/share/tlania-release/tlania\.sources"? +"?/etc/apt/sources\.list\.d/tlania\.sources' "$pi" 2>/dev/null \
@@ -153,19 +153,19 @@ grep -q 'Tlania 0.1.0 alpha' "$r/etc/motd.d/tlania" && grep -q 'Prueba de concep
 grep -qF "$D23_ES" <<<"$(tr '\n' ' ' < "$r/etc/motd.d/tlania" | tr -s ' ')" && ok "motd carries the D23 sentence" || bad "motd D23 sentence"
 grep -qi 'almalinux' "$r/etc/motd.d/tlania" "$r/etc/issue.d/tlania.issue" && bad "banners name AlmaLinux" || ok "banners do not name AlmaLinux"
 
-# --- dpkg origins (D23): Tlania with Parent Debian
+# --- orígenes de dpkg: Tlania con Parent Debian
 o=$r/etc/dpkg/origins/tlania
 grep -qx 'Vendor: Tlania' "$o" && ok "origins Vendor: Tlania" || bad "origins Vendor"
 grep -qx 'Parent: Debian' "$o" && ok "origins Parent: Debian" || bad "origins Parent"
 grep -qx 'Vendor-URL: https://github.com/tlaniapbx/tlania-distro' "$o" && ok "origins Vendor-URL" || bad "origins Vendor-URL"
 grep -qx 'Bugs: https://github.com/tlaniapbx/tlania-distro/issues' "$o" && ok "origins Bugs" || bad "origins Bugs"
-# FX-41: the official home is tlaniapbx; every github owner named by an installed file is tlaniapbx
+# el hogar oficial es tlaniapbx; todo propietario de github nombrado por un archivo instalado es tlaniapbx
 bad_owner=$(grep -rhoIE 'github\.(com|io)/[A-Za-z0-9-]+|[A-Za-z0-9-]+\.github\.io' "$r/etc" "$r/usr/share/tlania-release" 2>/dev/null \
     | grep -vE '^(github\.(com|io)/tlaniapbx|tlaniapbx\.github\.io)$' | sort -u | xargs)
 [ -z "$bad_owner" ] && ok "every GitHub owner in the installed files is tlaniapbx" \
     || bad "an installed file names another GitHub owner: $bad_owner"
 
-# --- deb822 sources: stanza <suite> <type> -> fields of the stanza selected by Types and Suites
+# --- fuentes deb822: estrofa <suite> <type> -> campos de la estrofa seleccionada por Types y Suites
 src=$r/usr/share/tlania-release/tlania.sources
 stanza() {
     awk -v s="$1" -v t="$2" '
@@ -210,7 +210,7 @@ pinof() { awk -v p="$1" 'BEGIN{RS=""} $0 ~ "Pin: "p"\n" {for(i=1;i<=NF;i++) if($
 [ "$(grep -c '^Package: \*$' "$pin")" = 2 ] && [ "$(grep -c '^Pin:' "$pin")" = 2 ] && ok "pin: two stanzas, Package: *" \
     || bad "pin stanzas"
 
-# --- T16.4: unattended-upgrades and needrestart drop-ins
+# --- unattended-upgrades y los drop-ins de needrestart
 uu=$r/etc/apt/apt.conf.d/52tlania-unattended-upgrades
 grep -qx '#clear Unattended-Upgrade::Origins-Pattern;' "$uu" && ok "u-u: clears the stock Origins-Pattern" || bad "u-u: no #clear"
 [ "$(grep -c 'origin=' "$uu")" = 1 ] && grep -qF '"origin=Debian,codename=${distro_codename}-security,label=Debian-Security";' "$uu" \
@@ -226,9 +226,9 @@ grep -qF '$nrconf{override_rc}->{qr(^asterisk\.service$)} = 0;' "$nr" && ok "nee
 if command -v perl >/dev/null; then
     perl -c "$nr" >/dev/null 2>&1 && ok "needrestart drop-in parses (perl -c)" || bad "needrestart drop-in: perl -c"
 fi
-# FX-113: apt-listchanges (tasksel standard) never fetches changelogs over the network: its
-# hourly apt-listchanges.timer otherwise runs "apt-get changelog" for every package without a
-# local changelog (queries to metadata.ftp-master.debian.org, T19.3 egress)
+# apt-listchanges (tasksel estándar) nunca descarga changelogs por la red: su
+# apt-listchanges.timer cada hora de otro modo ejecuta "apt-get changelog" por cada paquete sin
+# changelog local (consultas a metadata.ftp-master.debian.org)
 lc=$r/etc/apt/listchanges.conf.d/tlania.conf
 [ "$(grep -v '^[#;]' "$lc" 2>/dev/null | grep -v '^[[:space:]]*$' | xargs)" = "[apt] no_network=true" ] \
     && ok "apt-listchanges drop-in: [apt] no_network=true, nothing else" \
@@ -249,7 +249,7 @@ mrec=$(field "$meta" Recommends | tr ',' '\n' | sed 's/^ *//' | sort | xargs)
 compgen -G "$work/ctl-tlania/*" | grep -qE '/(pre|post)(inst|rm)$' && bad "meta has a maintainer script" || ok "meta has no maintainer script"
 [ "$(field "$meta" Section)" = metapackages ] && ok "meta Section: metapackages" || bad "meta Section"
 
-# --- tlania-branding artwork (T6.6): every size, valid image files, no third-party logo
+# --- arte de tlania-branding: cada tamaño, archivos de imagen válidos, sin logotipo de terceros
 blist=$(paths "$brand")
 bd=$work/branding/usr/share/tlania/branding
 dpkg-deb -x "$brand" "$work/branding"
@@ -261,7 +261,7 @@ grep -q 'render.sh' <<<"$blist" && bad "branding ships render.sh" || ok "render.
 for f in tlania-wordmark.svg tlania-wordmark-light.svg tlania-mark.svg tlania-spinner.svg favicon.ico; do
     grep -qx "/usr/share/tlania/branding/$f" <<<"$blist" && ok "branding ships $f" || bad "branding misses $f"
 done
-# PNG size from the IHDR chunk: png_size <file> -> "WxH"
+# tamaño del PNG a partir del fragmento IHDR: png_size <archivo> -> "AxA"
 png_size() { od -An -tu1 -j16 -N8 "$1" | awk '{printf "%dx%d", $1*16777216+$2*65536+$3*256+$4, $5*16777216+$6*65536+$7*256+$8}'; }
 for s in 32 64 128 256 512; do
     [ "$(png_size "$bd/tlania-mark-$s.png" 2>/dev/null)" = "${s}x$s" ] && ok "tlania-mark-$s.png is ${s}x$s" || bad "tlania-mark-$s.png size"

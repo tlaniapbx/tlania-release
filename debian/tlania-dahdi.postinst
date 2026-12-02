@@ -2,7 +2,7 @@
 set -e
 case "$1" in
 configure)
-    # tlaniaPBX (dahdiconfig) owns this file when it is installed: write it only when absent
+    # tlaniaPBX (dahdiconfig) es el dueño de este archivo cuando está instalado: se escribe solo si no existe
     if [ ! -e /etc/asterisk/chan_dahdi.conf ] && [ -d /etc/asterisk ]; then
         install -m 0640 /usr/share/tlania-dahdi/chan_dahdi.conf /etc/asterisk/chan_dahdi.conf
         if getent passwd asterisk >/dev/null 2>&1; then chown asterisk:asterisk /etc/asterisk/chan_dahdi.conf; fi
