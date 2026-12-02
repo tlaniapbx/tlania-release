@@ -1,9 +1,9 @@
-# Third-party components
+# Componentes de terceros
 
-This repository vendors no third-party code. The branding artwork in `src/branding/` is first-party Tlania work (GPL-3.0-or-later; the Tlania name and logo as a trademark are not licensed by that grant).
+Este repositorio no incluye código de terceros. El arte de la marca en `src/branding/` es trabajo propio de Tlania (GPL-3.0-or-later; el nombre y el logotipo de Tlania, como marca, no están licenciados por esa concesión).
 
-| Item | Status |
+| Elemento | Estado |
 |---|---|
-| `src/tlania-archive-keyring.asc` | Tlania archive public signing key, first-party |
-| `src/branding/*` | first-party artwork; tools used to generate rasters (`rsvg-convert`, ImageMagick) are not bundled |
-| `docs/images/*.webp` | first-party README art; license NOASSERTION (`LicenseRef-Tlania-Unresolved`) |
+| `src/tlania-archive-keyring.asc` | clave pública de firma del repositorio de paquetes de Tlania, propia |
+| `src/branding/*` | arte propio; las herramientas usadas para generar las imágenes de mapa de bits (`rsvg-convert`, ImageMagick) no se incluyen |
+| `docs/images/*.webp` | arte propio del README; licencia NOASSERTION (`LicenseRef-Tlania-Unresolved`) |
