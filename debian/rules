@@ -1,12 +1,12 @@
 #!/usr/bin/make -f
-# tlania-release: five Architecture: all binaries, nothing to compile. The repository
-# tests run in CI (.github/ci/deb13.sh) on the built packages, not during the build.
+# tlania-release: cinco binarios Architecture: all, nada que compilar. Las pruebas del
+# repositorio se ejecutan en CI (.github/ci/deb13.sh) sobre los paquetes construidos, no durante la construcción.
 
 include /usr/share/dpkg/pkg-info.mk
 
-# /etc/tlania-release is derived from the changelog version so the two cannot drift:
-# 0.1.0~alpha1 -> "Tlania 0.1.0 alpha", 0.1.0 -> "Tlania 0.1.0" (contract of T14.1).
-# A "+N" suffix is a packaging revision of the same product version (0.1.0~alpha3+1 is still
+# /etc/tlania-release se deriva de la versión del changelog para que ambos no se desfasen:
+# 0.1.0~alpha1 -> "Tlania 0.1.0 alpha", 0.1.0 -> "Tlania 0.1.0".
+# Un sufijo "+N" es una revisión de empaquetado de la misma versión del producto (0.1.0~alpha3+1 sigue siendo
 # "Tlania 0.1.0 alpha").
 PRODUCT := $(shell echo '$(DEB_VERSION_UPSTREAM)' | sed -E 's/\+[0-9]+$$//; s/~(alpha|beta|rc)[0-9]*$$/ \1/')
 
@@ -16,7 +16,7 @@ PRODUCT := $(shell echo '$(DEB_VERSION_UPSTREAM)' | sed -E 's/\+[0-9]+$$//; s/~(
 override_dh_auto_build:
 	mkdir -p build/gnupg
 	chmod 700 build/gnupg
-	# binary OpenPGP keyring for Signed-By (public certificate only)
+	# llavero OpenPGP binario para Signed-By (solo el certificado público)
 	gpg --homedir build/gnupg --batch --dearmor < src/tlania-archive-keyring.asc \
 		> build/tlania-archive-keyring.pgp
 	echo 'Tlania $(PRODUCT)' > build/tlania-release
@@ -30,8 +30,8 @@ override_dh_auto_clean:
 
 execute_after_dh_install:
 	install -D -m 0644 build/tlania-release debian/tlania-release/etc/tlania-release
-	# not a dpkg conffile: ucf places it from the template (debian/tlania-release.ucf), so a
-	# local channel switch survives upgrades without a conffile prompt
+	# no es un conffile de dpkg: ucf lo coloca a partir de la plantilla (debian/tlania-release.ucf), de modo que un
+	# cambio local de canal sobrevive a las actualizaciones sin preguntar por el conffile
 	install -D -m 0644 src/tlania.sources debian/tlania-release/usr/share/tlania-release/tlania.sources
 	install -D -m 0644 src/tlania.pref debian/tlania-release/etc/apt/preferences.d/tlania
 	install -D -m 0644 src/tlania.origins debian/tlania-release/etc/dpkg/origins/tlania
@@ -42,13 +42,13 @@ execute_after_dh_install:
 	install -D -m 0644 src/50-tlania.conf debian/tlania-release/etc/needrestart/conf.d/50-tlania.conf
 	install -D -m 0644 src/tlania.listchanges.conf \
 		debian/tlania-release/etc/apt/listchanges.conf.d/tlania.conf
-	# tlania-dahdi: modules to load, the Asterisk ordering drop-in, the boot setup, the template
+	# tlania-dahdi: módulos a cargar, el drop-in de orden de Asterisk, la configuración de arranque y la plantilla
 	install -D -m 0644 src/dahdi/tlania-dahdi.modules-load.conf \
 		debian/tlania-dahdi/usr/lib/modules-load.d/tlania-dahdi.conf
 	install -D -m 0644 src/dahdi/asterisk-tlania-dahdi.conf \
 		debian/tlania-dahdi/usr/lib/systemd/system/asterisk.service.d/tlania-dahdi.conf
 	install -D -m 0755 src/dahdi/tlania-dahdi-setup debian/tlania-dahdi/usr/libexec/tlania-dahdi-setup
 	install -D -m 0644 src/dahdi/chan_dahdi.conf debian/tlania-dahdi/usr/share/tlania-dahdi/chan_dahdi.conf
-	# kernel packages are never upgraded unattended while DAHDI is installed (T16.4, D46)
+	# los paquetes del kernel nunca se actualizan de forma desatendida mientras DAHDI esté instalado
 	install -D -m 0644 src/dahdi/53tlania-dahdi-kernel \
 		debian/tlania-dahdi/etc/apt/apt.conf.d/53tlania-dahdi-kernel

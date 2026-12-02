@@ -1,11 +1,11 @@
 #!/bin/sh
 # SPDX-FileCopyrightText: 2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
 # SPDX-License-Identifier: GPL-3.0-or-later
-# tlania-dahdi-setup: bring DAHDI up at boot: load the modules, let the driver assign the spans of
-# every card, write /etc/dahdi/system.conf once when a card is found and nothing is configured yet,
-# and apply it with dahdi_cfg. It is meant for machines that may have no DAHDI hardware (or no
-# module built for the running kernel): every step is allowed to find nothing, and it always exits 0
-# so the unit and the boot never fail because of an absent card.
+# tlania-dahdi-setup: levanta DAHDI en el arranque: carga los módulos, deja que el controlador asigne los spans de
+# cada tarjeta, escribe /etc/dahdi/system.conf una sola vez cuando se encuentra una tarjeta y aún no hay nada configurado,
+# y lo aplica con dahdi_cfg. Está pensado para equipos que pueden no tener hardware DAHDI (o ningún
+# módulo construido para el kernel en ejecución): cada paso puede no encontrar nada y siempre termina con 0
+# para que la unidad y el arranque nunca fallen por la ausencia de una tarjeta.
 modprobe dahdi 2>/dev/null || exit 0
 modprobe wctdm24xxp 2>/dev/null
 udevadm settle --timeout=20 2>/dev/null
@@ -14,7 +14,7 @@ for d in /sys/bus/dahdi_devices/devices/*; do
     dahdi_span_assignments auto "$d" 2>/dev/null
 done
 udevadm settle --timeout=20 2>/dev/null
-# a card was found when the driver registered a span device; configure it once, never overwrite
+# se encontró una tarjeta cuando el controlador registró un dispositivo span; se configura una sola vez, nunca se sobrescribe
 conf=/etc/dahdi/system.conf
 if ls /sys/bus/dahdi_devices/devices/* >/dev/null 2>&1 && command -v dahdi_genconf >/dev/null 2>&1; then
     if ! grep -qE '^[[:space:]]*(fxsks|fxsls|fxsgs|fxoks|fxols|fxogs|e&m|bchan|dchan|span)' "$conf" 2>/dev/null; then

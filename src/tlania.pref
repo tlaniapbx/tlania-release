@@ -1,10 +1,10 @@
-# Tlania packages win over any other candidate of the same name (for example tlania-asterisk
-# over a Debian asterisk), above the default priority 500 of the Debian archive.
+# Los paquetes de Tlania prevalecen sobre cualquier otro candidato del mismo nombre (por ejemplo tlania-asterisk
+# sobre un asterisk de Debian), por encima de la prioridad predeterminada 500 del archivo de Debian.
 Package: *
 Pin: release o=Tlania
 Pin-Priority: 600
 
-# Tlania 0.1.0 supports Debian 13 only: never take packages from the next release.
+# Tlania 0.1.0 admite solo Debian 13: nunca se toman paquetes de la siguiente versión.
 Package: *
 Pin: release n=forky
 Pin-Priority: -1
