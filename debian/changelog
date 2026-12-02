@@ -1,3 +1,18 @@
+tlania-release (0.1.0~alpha3+1) trixie; urgency=medium
+
+  * tlania-dahdi ships /etc/apt/apt.conf.d/53tlania-dahdi-kernel, which
+    blacklists linux-image and linux-headers for unattended-upgrades: with
+    DAHDI installed a kernel update is the administrator's decision, as the
+    manual says. The first tlania-dahdi (0.1.0~alpha3) did not carry it, so a
+    Debian security update of the kernel was installed unattended.
+  * The "+1" is a packaging revision: the product version stays
+    "Tlania 0.1.0 alpha" (/etc/tlania-release is unchanged). The other four
+    binaries differ from 0.1.0~alpha3 only by the SPDX headers of the four
+    SVG marks and the updated copyright file (license metadata already on
+    main).
+
+ -- Evert Daniel Romero Garrido <tlaniapbx@gmail.com>  Wed, 02 Dec 2026 13:00:00 +0000
+
 tlania-release (0.1.0~alpha3) trixie; urgency=medium
 
   * tlania-archive-keyring: the signing key carries a single UID with the

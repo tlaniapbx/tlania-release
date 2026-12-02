@@ -70,8 +70,8 @@ allowed=$(grep -m1 'Allowed origins are:' "$log" | sed 's/.*Allowed origins are:
 grep -m1 'Initial blacklist:' "$log" | grep -q 'linux' && bad "dry run: kernel blacklisted without DAHDI" \
     || ok "dry run: empty blacklist without DAHDI"
 
-# the DAHDI snippet (shipped by tlania-dahdi-dkms, fixture here)
-install -m 0644 "$here/fixtures/53tlania-dahdi-kernel" "$DAHDI"
+# the DAHDI snippet, as tlania-dahdi ships it
+install -m 0644 "$here/../src/dahdi/53tlania-dahdi-kernel" "$DAHDI"
 [ "$(bl)" = 2 ] && apt-config dump | grep -q 'Package-Blacklist:: "linux-image";' \
     && apt-config dump | grep -q 'Package-Blacklist:: "linux-headers";' \
     && ok "with DAHDI: linux-image and linux-headers blacklisted" || bad "with DAHDI: blacklist $(bl)"

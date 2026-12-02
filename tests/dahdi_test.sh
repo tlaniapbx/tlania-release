@@ -37,6 +37,18 @@ grep -q '^Wants=tlania-dahdi.service' "$work/x/usr/lib/systemd/system/asterisk.s
 grep -q 'enable.*tlania-dahdi' "$work/ctl/postinst" 2>/dev/null && ok "postinst enables the unit" || bad "postinst does not enable the unit"
 grep -q 'chan_dahdi.conf' "$work/ctl/postinst" && grep -q '\[ ! -e /etc/asterisk/chan_dahdi.conf \]' "$work/ctl/postinst" &&
     ok "postinst writes chan_dahdi.conf only when absent" || bad "postinst chan_dahdi.conf guard"
+# the kernel exclusion: with DAHDI installed, unattended-upgrades leaves kernel packages to the
+# administrator (a new kernel needs its DKMS modules built before the reboot)
+hold=etc/apt/apt.conf.d/53tlania-dahdi-kernel
+[ "$(stat -c %a "$work/x/$hold" 2>/dev/null)" = 644 ] && ok "ships /$hold (0644)" || bad "missing /$hold or wrong mode"
+grep -qx "/$hold" "$work/ctl/conffiles" 2>/dev/null && ok "/$hold is a conffile" || bad "/$hold is not a conffile"
+bl=$(APT_CONFIG="$work/x/$hold" apt-config dump 2>/dev/null | grep '^Unattended-Upgrade::Package-Blacklist:: ')
+[ "$(grep -c . <<< "$bl")" = 2 ] && grep -qx 'Unattended-Upgrade::Package-Blacklist:: "linux-image";' <<< "$bl" &&
+    grep -qx 'Unattended-Upgrade::Package-Blacklist:: "linux-headers";' <<< "$bl" &&
+    ok "blacklist: linux-image and linux-headers, nothing else" || bad "blacklist entries: $(xargs <<< "$bl")"
+# a system that has the first tlania-dahdi (0.1.0~alpha3, no exclusion) must get this one on upgrade
+dpkg --compare-versions "$(field Version)" gt '0.1.0~alpha3' && ok "version $(field Version) is newer than 0.1.0~alpha3" ||
+    bad "version $(field Version) does not upgrade 0.1.0~alpha3"
 # no hardware: every tool is missing or finds nothing, and the setup still exits 0
 mkdir -p "$work/empty"
 if env -i PATH="$work/empty" /bin/sh "$work/x/usr/libexec/tlania-dahdi-setup" > "$work/setup.out" 2>&1; then

@@ -6,7 +6,9 @@ include /usr/share/dpkg/pkg-info.mk
 
 # /etc/tlania-release is derived from the changelog version so the two cannot drift:
 # 0.1.0~alpha1 -> "Tlania 0.1.0 alpha", 0.1.0 -> "Tlania 0.1.0" (contract of T14.1).
-PRODUCT := $(shell echo '$(DEB_VERSION_UPSTREAM)' | sed -E 's/~(alpha|beta|rc)[0-9]*$$/ \1/')
+# A "+N" suffix is a packaging revision of the same product version (0.1.0~alpha3+1 is still
+# "Tlania 0.1.0 alpha").
+PRODUCT := $(shell echo '$(DEB_VERSION_UPSTREAM)' | sed -E 's/\+[0-9]+$$//; s/~(alpha|beta|rc)[0-9]*$$/ \1/')
 
 %:
 	dh $@
@@ -47,3 +49,6 @@ execute_after_dh_install:
 		debian/tlania-dahdi/usr/lib/systemd/system/asterisk.service.d/tlania-dahdi.conf
 	install -D -m 0755 src/dahdi/tlania-dahdi-setup debian/tlania-dahdi/usr/libexec/tlania-dahdi-setup
 	install -D -m 0644 src/dahdi/chan_dahdi.conf debian/tlania-dahdi/usr/share/tlania-dahdi/chan_dahdi.conf
+	# kernel packages are never upgraded unattended while DAHDI is installed (T16.4, D46)
+	install -D -m 0644 src/dahdi/53tlania-dahdi-kernel \
+		debian/tlania-dahdi/etc/apt/apt.conf.d/53tlania-dahdi-kernel
