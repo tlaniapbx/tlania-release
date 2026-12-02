@@ -1,1 +1,2 @@
 tlania  # metapackage: depends on the packages of the other Tlania repositories
+tlania-dahdi  # depends on tlania-asterisk-dahdi, which is built in the tlania-asterisk repository
