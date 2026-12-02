@@ -36,6 +36,25 @@ Description: Tlania archive signing key
  /usr/share/keyrings/tlania-archive-keyring.pgp for the Signed-By field
  of the Tlania APT source. It is not trusted for any other repository.
 
+Package: tlania-dahdi
+Architecture: all
+Depends: dahdi-dkms,
+         dahdi-linux,
+         dahdi,
+         linux-headers-amd64,
+         tlania-asterisk-dahdi,
+         kmod,
+         udev,
+         ${misc:Depends}
+Description: DAHDI telephony drivers and boot setup for Tlania
+ Pulls the DAHDI kernel drivers (built by DKMS for every kernel that has
+ headers), the DAHDI tools and the Asterisk DAHDI channel module, and sets
+ them up at boot: the modules are loaded, the spans of each Digium card are
+ assigned, the channels are configured once with dahdi_genconf and applied
+ with dahdi_cfg, all before Asterisk starts. It succeeds on a machine with no
+ DAHDI hardware. A minimal /etc/asterisk/chan_dahdi.conf is written only when
+ none exists.
+
 Package: tlania
 Section: metapackages
 Architecture: all
