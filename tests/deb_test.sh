@@ -30,7 +30,6 @@ FPR=A6D248297AB2E6CEE70A5C5E755FC7779BC99E1A
 BASE=https://tlaniapbx.github.io/tlania-repo
 KEYRING=/usr/share/keyrings/tlania-archive-keyring.pgp
 D23_ES='Tlania se distribuye con paquetes de Debian 13; Tlania no es Debian ni está respaldada por el proyecto Debian.'
-D23_EN='Tlania is distributed with Debian 13 packages; Tlania is not Debian and is not endorsed by the Debian project.'
 work=$(mktemp -d); trap 'rm -rf "$work"' EXIT
 
 # files <deb>: "<modo> <ruta>" por entrada, directorios con una diagonal final, sin "." inicial
@@ -52,7 +51,7 @@ for deb in "$rel" "$key" "$meta" "$brand"; do
     [ "$(field "$deb" Version)" = "$ver" ] && ok "$p version $ver" || bad "$p version $(field "$deb" Version)"
     # la oración de Debian es el único lugar donde una descripción puede nombrar a Debian
     desc=$(field "$deb" Description | sed -e 's/^ \.$//' -e 's/^ //' | tr '\n' ' ' | tr -s ' ')
-    desc=${desc//"$D23_EN"/}
+    desc=${desc//"$D23_ES"/}
     for f in Package Vendor Maintainer; do
         field "$deb" "$f" | grep -qi debian && bad "$p $f names Debian" || ok "$p $f does not name Debian"
     done
@@ -200,7 +199,7 @@ grep -v '^#' "$src" | grep -qiE '^(Trusted|Allow-Insecure|Allow-Weak|Allow-Downg
     && ok "stanza order: testing, stable, source" || bad "stanza order"
 grep -q '^#.*A6D2 4829 7AB2 E6CE E70A  5C5E 755F C777 9BC9 9E1A' "$src" && ok "sources header carries the fingerprint" \
     || bad "sources header fingerprint"
-grep -q '^#.*D21' "$src" && ok "sources header carries the D21 sentence" || bad "sources header D21"
+grep -q '^#.*primer lanzamiento que no sea alpha\.$' "$src" && ok "sources header carries the stable-suite sentence" || bad "sources header stable-suite sentence"
 
 # --- APT pin: Tlania origin 600, forky never
 pin=$r/etc/apt/preferences.d/tlania

@@ -22,9 +22,9 @@ Description: Tlania release file and package repository configuration
  updates only, no automatic reboot, Asterisk never restarted by
  needrestart, no changelog downloads by apt-listchanges).
  .
- Tlania is distributed with Debian 13 packages; Tlania is not Debian and
- is not endorsed by the Debian project. The operating system identity
- files are left untouched.
+ Tlania se distribuye con paquetes de Debian 13; Tlania no es Debian ni
+ está respaldada por el proyecto Debian. Los archivos de identidad del
+ sistema operativo no se modifican.
 
 Package: tlania-archive-keyring
 Architecture: all
