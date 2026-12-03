@@ -15,7 +15,7 @@ pass=0; fail=0
 ok()  { pass=$((pass+1)); echo "PASS $*"; }
 bad() { fail=$((fail+1)); echo "FAIL $*"; }
 [ "$(id -u)" = 0 ] || { echo "FAIL: run as root in a throwaway debian:13 container"; exit 1; }
-# un contenedor desechable, o el constructor QEMU desde cero revertido (lab/run-from-zero-qemu.sh lo marca)
+# un contenedor desechable, o el constructor QEMU desde cero ya revertido (lab/run-from-zero-qemu.sh crea la marca)
 [ -f /.dockerenv ] || [ -f /run/.containerenv ] || [ -f /run/tlania-throwaway-builder ] ||
     { echo "FAIL: refusing to run outside a throwaway container or builder"; exit 1; }
 export DEBIAN_FRONTEND=noninteractive
