@@ -55,8 +55,8 @@ for deb in "$rel" "$key" "$meta" "$brand"; do
     for f in Package Vendor Maintainer; do
         field "$deb" "$f" | grep -qi debian && bad "$p $f names Debian" || ok "$p $f does not name Debian"
     done
-    grep -qi debian <<<"$desc" && bad "$p Description names Debian outside the D23 sentence" \
-        || ok "$p Description names Debian only in the D23 sentence"
+    grep -qi debian <<<"$desc" && bad "$p Description names Debian outside the allowed sentence" \
+        || ok "$p Description names Debian only in the allowed sentence"
     for f in Provides Conflicts Replaces Breaks Pre-Depends; do
         [ -z "$(field "$deb" "$f")" ] && ok "$p has no $f" || bad "$p has $f: $(field "$deb" "$f")"
     done
@@ -149,7 +149,7 @@ grep -q 'Tlania 0.1.0 alpha' "$r/etc/issue.d/tlania.issue" && grep -q 'prueba de
     && ok "issue names Tlania 0.1.0 alpha (prueba de concepto)" || bad "issue banner"
 grep -q 'Tlania 0.1.0 alpha' "$r/etc/motd.d/tlania" && grep -q 'Prueba de concepto: no apta para producción' "$r/etc/motd.d/tlania" \
     && ok "motd says Tlania 0.1.0 alpha, proof of concept, not for production" || bad "motd banner"
-grep -qF "$D23_ES" <<<"$(tr '\n' ' ' < "$r/etc/motd.d/tlania" | tr -s ' ')" && ok "motd carries the D23 sentence" || bad "motd D23 sentence"
+grep -qF "$D23_ES" <<<"$(tr '\n' ' ' < "$r/etc/motd.d/tlania" | tr -s ' ')" && ok "motd carries the Debian sentence" || bad "motd Debian sentence"
 grep -qi 'almalinux' "$r/etc/motd.d/tlania" "$r/etc/issue.d/tlania.issue" && bad "banners name AlmaLinux" || ok "banners do not name AlmaLinux"
 
 # --- orígenes de dpkg: Tlania con Parent Debian
@@ -240,7 +240,7 @@ mdeps=$(field "$meta" Depends | tr ',' '\n' | sed -e 's/^ *//' -e 's/ *$//' | so
 exp=$(sed "s/\${binary:Version}/$ver/" "$here/expected-meta-depends.txt" | sort)
 [ "$mdeps" = "$exp" ] && ok "tlania Depends = tests/expected-meta-depends.txt" \
     || { bad "tlania Depends differ:"; diff <(echo "$exp") <(echo "$mdeps"); }
-grep -qiE 'issabel|dahdi' <<<"$mdeps" && bad "tlania depends on an issabel or DAHDI package" || ok "meta: no issabel, no DAHDI (D33)"
+grep -qiE 'issabel|dahdi' <<<"$mdeps" && bad "tlania depends on an issabel or DAHDI package" || ok "meta: no issabel, no DAHDI"
 mrec=$(field "$meta" Recommends | tr ',' '\n' | sed 's/^ *//' | sort | xargs)
 [ "$mrec" = "certbot roundcube spamassassin" ] && ok "tlania Recommends: certbot roundcube spamassassin" || bad "tlania Recommends: $mrec"
 [ -z "$(paths "$meta" | grep -v '/$' | grep -v '^/usr/share/doc/tlania/')" ] && ok "meta ships only /usr/share/doc/tlania/" \
