@@ -1,22 +1,22 @@
-# Tlania branding assets
+# Recursos gráficos de la marca Tlania
 
-Artwork of the `tlania-branding` package, installed in `/usr/share/tlania/branding/`.
-Everything here is original Tlania work (GPL-3.0-or-later, like the rest of tlania-release):
-the wordmark is monoline lettering drawn as SVG strokes, no font is embedded.
+Arte del paquete `tlania-branding`, instalado en `/usr/share/tlania/branding/`.
+Todo lo que hay aquí es obra original de Tlania (GPL-3.0-or-later, como el resto de tlania-release):
+el logotipo es un rotulado de línea uniforme dibujado con trazos SVG, no incrusta ninguna fuente.
 
-| File | Use |
+| Archivo | Uso |
 |---|---|
-| `tlania-wordmark.svg`, `tlania-wordmark-{32,64,128}.png` | wordmark on light backgrounds (PNG named by height) |
-| `tlania-wordmark-light.svg`, `tlania-wordmark-light-{32,64,128}.png` | wordmark on dark backgrounds (login, sidebar) |
-| `tlania-mark.svg`, `tlania-mark-{32,64,128,256,512}.png` | square mark (app icon, avatars) |
-| `tlania-spinner.svg` | animated loading indicator (dashboard) |
-| `favicon.ico` | 16, 32 and 48 px favicon |
-| `tlania-logo-pdf.png` | PDF report logo (600 x 150) |
-| `tlania-logo-email.png` | e-mail template logo (240 x 60) |
+| `tlania-wordmark.svg`, `tlania-wordmark-{32,64,128}.png` | logotipo sobre fondos claros (PNG nombrado por altura) |
+| `tlania-wordmark-light.svg`, `tlania-wordmark-light-{32,64,128}.png` | logotipo sobre fondos oscuros (inicio de sesión, barra lateral) |
+| `tlania-mark.svg`, `tlania-mark-{32,64,128,256,512}.png` | marca cuadrada (icono de aplicación, avatares) |
+| `tlania-spinner.svg` | indicador de carga animado (tablero) |
+| `favicon.ico` | favicon de 16, 32 y 48 px |
+| `tlania-logo-pdf.png` | logotipo para reportes PDF (600 x 150) |
+| `tlania-logo-email.png` | logotipo para plantillas de correo (240 x 60) |
 
-The framework themes carry copies under `themes/*/images/tlania/`. To replace the artwork,
-replace the SVG masters in `src/branding/` of tlania-release, run `src/branding/render.sh`
-(rsvg-convert and ImageMagick) and copy the files the themes use.
+Los temas del framework llevan copias en `themes/*/images/tlania/`. Para reemplazar el arte,
+sustituya los maestros SVG en `src/branding/` de tlania-release, ejecute `src/branding/render.sh`
+(rsvg-convert e ImageMagick) y copie los archivos que usan los temas.
 
-These assets never include AlmaLinux OS logos (AlmaLinux trademark policy) nor the logos of
-the projects Tlania derives from.
+Estos recursos nunca incluyen logotipos de AlmaLinux OS (política de marcas de AlmaLinux) ni los
+de los proyectos de los que deriva Tlania.
