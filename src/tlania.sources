@@ -4,7 +4,7 @@
 # los espejos de Debian; Tlania no los replica.
 #
 # Tlania 0.1.0 alpha (prueba de concepto) se publica solo en tlania-13-testing; la suite
-# estable tlania-13 permanece deshabilitada y vacía hasta el primer lanzamiento que no sea alpha.
+# estable tlania-13 permanece deshabilitada y vacía hasta el primer lanzamiento que no sea alpha (D21).
 # Un canal se cambia modificando "Enabled:" en su estrofa; las actualizaciones de tlania-release
 # conservan los cambios locales de este archivo.
 
