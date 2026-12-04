@@ -241,6 +241,8 @@ exp=$(sed "s/\${binary:Version}/$ver/" "$here/expected-meta-depends.txt" | sort)
 [ "$mdeps" = "$exp" ] && ok "tlania Depends = tests/expected-meta-depends.txt" \
     || { bad "tlania Depends differ:"; diff <(echo "$exp") <(echo "$mdeps"); }
 grep -qiE 'issabel|dahdi' <<<"$mdeps" && bad "tlania depends on an issabel or DAHDI package" || ok "meta: no issabel, no DAHDI"
+# Tlania Meet se retiró de esta versión (EXT-001): una instalación nueva no instala tlania-extras
+grep -qx 'tlania-extras\( .*\)\?' <<<"$mdeps" && bad "tlania depends on tlania-extras (Tlania Meet, EXT-001)" || ok "meta: no tlania-extras (EXT-001)"
 mrec=$(field "$meta" Recommends | tr ',' '\n' | sed 's/^ *//' | sort | xargs)
 [ "$mrec" = "certbot roundcube spamassassin" ] && ok "tlania Recommends: certbot roundcube spamassassin" || bad "tlania Recommends: $mrec"
 [ -z "$(paths "$meta" | grep -v '/$' | grep -v '^/usr/share/doc/tlania/')" ] && ok "meta ships only /usr/share/doc/tlania/" \

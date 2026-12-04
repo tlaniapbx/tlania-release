@@ -7,7 +7,6 @@ tlania-config-helpers
 tlania-control-panel
 tlania-email-admin
 tlania-endpointconfig2
-tlania-extras
 tlania-firstboot
 tlania-framework
 tlania-framework-themes-extra

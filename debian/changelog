@@ -1,3 +1,12 @@
+tlania-release (0.1.0~alpha4+1) trixie; urgency=medium
+
+  * The tlania metapackage no longer depends on tlania-extras: Tlania Meet
+    was removed from this release (EXT-001, it opened its rooms on public
+    third-party servers). Existing systems receive the transitional
+    tlania-extras 5.0.0.11, which removes the Meet menu and files.
+
+ -- Evert Daniel Romero Garrido <tlaniapbx@gmail.com>  Fri, 04 Dec 2026 13:18:13 -0600
+
 tlania-release (0.1.0~alpha4) trixie; urgency=medium
 
   * Rebuild for Tlania 0.1.0 alpha.4: license metadata, comment and documentation
