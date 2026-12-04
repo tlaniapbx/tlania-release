@@ -142,13 +142,30 @@ rdeps=$(field "$rel" Depends | tr ',' '\n' | sed 's/^ *//' | awk '{print $1}' | 
     || bad "tlania-release Depends: $(field "$rel" Depends)"
 dpkg-deb -x "$rel" "$work/rel"
 r=$work/rel
-[ "$(cat "$r/etc/tlania-release")" = "Tlania 0.1.0 alpha" ] && ok "/etc/tlania-release = Tlania 0.1.0 alpha" \
-    || bad "/etc/tlania-release content: $(cat "$r/etc/tlania-release")"
+# nombre y versión del producto derivados de la versión del paquete (debian/product-version.sh, cuya tabla
+# prueba tests/product_version_test.sh): 0.1.0~alpha4+1 -> "Tlania PBX 0.1.0 alpha.4"
+pv=$(sh "$here/../debian/product-version.sh" "$ver")
+product="Tlania PBX $pv"
+[ -n "$pv" ] && ok "product version of $ver: $pv" || bad "debian/product-version.sh refuses $ver"
+[ "$(cat "$r/etc/tlania-release")" = "$product" ] && ok "/etc/tlania-release = $product" \
+    || bad "/etc/tlania-release content: $(cat "$r/etc/tlania-release"), want $product"
 [ "$(wc -l < "$r/etc/tlania-release")" = 1 ] && ok "/etc/tlania-release is one line" || bad "/etc/tlania-release lines"
-grep -q 'Tlania 0.1.0 alpha' "$r/etc/issue.d/tlania.issue" && grep -q 'prueba de concepto' "$r/etc/issue.d/tlania.issue" \
-    && ok "issue names Tlania 0.1.0 alpha (prueba de concepto)" || bad "issue banner"
-grep -q 'Tlania 0.1.0 alpha' "$r/etc/motd.d/tlania" && grep -q 'Prueba de concepto: no apta para producción' "$r/etc/motd.d/tlania" \
-    && ok "motd says Tlania 0.1.0 alpha, proof of concept, not for production" || bad "motd banner"
+[ "$(head -1 "$r/etc/issue.d/tlania.issue")" = "$product (basada en Issabel) - \\n" ] \
+    && ok "issue: $product (basada en Issabel) - \\n" || bad "issue banner: $(head -1 "$r/etc/issue.d/tlania.issue")"
+grep -qxF 'Interfaz web: https://\4/' "$r/etc/issue.d/tlania.issue" && ok "issue names the web interface" || bad "issue web interface line"
+grep -qx "$product, central telefónica basada en Issabel." "$r/etc/motd.d/tlania" \
+    && ok "motd: $product, central telefónica basada en Issabel." || bad "motd product line"
+if sh "$here/../debian/product-version.sh" --prerelease "$ver"; then
+    grep -qx 'Versión preliminar: no apta para producción.' "$r/etc/motd.d/tlania" \
+        && ok "motd warns that $pv is a prerelease" || bad "motd prerelease warning missing"
+else
+    grep -q 'no apta para producción' "$r/etc/motd.d/tlania" && bad "motd warns on the final release $pv" \
+        || ok "motd has no prerelease warning on $pv"
+fi
+grep -qi 'prueba de concepto' "$r/etc/issue.d/tlania.issue" "$r/etc/motd.d/tlania" \
+    && bad "banners still say 'prueba de concepto'" || ok "banners do not say 'prueba de concepto'"
+grep -n '@[A-Z]*@' "$r/etc/tlania-release" "$r/etc/issue.d/tlania.issue" "$r/etc/motd.d/tlania" \
+    && bad "banners keep a template placeholder" || ok "banners keep no template placeholder"
 grep -qF "$D23_ES" <<<"$(tr '\n' ' ' < "$r/etc/motd.d/tlania" | tr -s ' ')" && ok "motd carries the Debian sentence" || bad "motd Debian sentence"
 grep -qi 'almalinux' "$r/etc/motd.d/tlania" "$r/etc/issue.d/tlania.issue" && bad "banners name AlmaLinux" || ok "banners do not name AlmaLinux"
 
@@ -199,7 +216,8 @@ grep -v '^#' "$src" | grep -qiE '^(Trusted|Allow-Insecure|Allow-Weak|Allow-Downg
     && ok "stanza order: testing, stable, source" || bad "stanza order"
 grep -q '^#.*A6D2 4829 7AB2 E6CE E70A  5C5E 755F C777 9BC9 9E1A' "$src" && ok "sources header carries the fingerprint" \
     || bad "sources header fingerprint"
-grep -q '^#.*primer lanzamiento que no sea alpha\.$' "$src" && ok "sources header carries the stable-suite sentence" || bad "sources header stable-suite sentence"
+grep -q '^#.*hasta la primera versión final\.$' "$src" && grep -q '^# Las versiones preliminares de Tlania PBX (alpha, beta y rc) se publican solo en tlania-13-testing' "$src" \
+    && ok "sources header: prereleases only in testing, stable empty until the first final release" || bad "sources header stable-suite sentence"
 
 # --- APT pin: Tlania origin 600, forky never
 pin=$r/etc/apt/preferences.d/tlania
