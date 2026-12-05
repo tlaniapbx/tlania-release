@@ -12,7 +12,8 @@
 #      («... Foundation and contributors») es GPL-2.0-or-later;
 #   4. D-B: los archivos del empaquetado Debian llevan la licencia del repositorio y el titular de Tlania (solo donde
 #      D-B se aplicó a debian/);
-#   5. cada identificador de REUSE.toml tiene su texto en LICENSES/.
+#   5. cada identificador de REUSE.toml tiene su texto en LICENSES/;
+#   6. D-H: el arte de la marca de src/branding es CC-BY-SA-4.0 (también en debian/copyright).
 cd "$(dirname "$0")/.." || exit 1
 command -v python3 >/dev/null || { echo "SKIP: python3 not found"; exit 0; }
 
@@ -83,6 +84,24 @@ art = [f for f in untagged if re.fullmatch(r"docs/images/[^/]+\.webp", f)]
 bad = [f for f in art if resolved(f)[0] != "CC-BY-SA-4.0" or not any(TLANIA in c for c in resolved(f)[1])]
 check(f"D-D: {len(art)} brand art files in docs/images resolve to CC-BY-SA-4.0 held by Tlania", not bad,
       [f"{f}: {resolved(f)}" for f in bad])
+
+# D-H: el arte de la marca de src/branding (SVG con etiqueta propia, PNG e ICO generados) es CC-BY-SA-4.0 del
+# titular de Tlania, igual que D-D; el script render.sh es código y conserva GPL-3.0-or-later.
+def lic_of(f):
+    if f in untagged: return resolved(f)[0]
+    with open(f, "rb") as fh:
+        m = re.search(re.escape(TAG.encode()) + rb"\s*(\S+)", fh.read(8000))
+    return m.group(1).decode() if m else None
+brand = [f for f in files if f.startswith("src/branding/") and not f.endswith(".sh")]
+bad = [f"{f}: {lic_of(f)}" for f in brand if lic_of(f) != "CC-BY-SA-4.0"]
+check(f"D-H: {len(brand)} brand art files in src/branding are CC-BY-SA-4.0", len(brand) >= 18 and not bad, bad)
+check("D-H: src/branding/render.sh keeps GPL-3.0-or-later", lic_of("src/branding/render.sh") == "GPL-3.0-or-later")
+dc = open("debian/copyright", encoding="utf-8").read()
+m = re.search(r"^Files: src/branding/\*\n(?:[ A-Z].*\n)*?License: (\S+)", dc, re.M)
+check("D-H: debian/copyright gives src/branding/* CC-BY-SA-4.0", bool(m) and m.group(1) == "CC-BY-SA-4.0")
+check("D-H: debian/copyright has the CC-BY-SA-4.0 text paragraph", re.search(r"^License: CC-BY-SA-4\.0\n ", dc, re.M) is not None)
+stale = [f for f in brand if f.endswith(".svg") and "GPL-3.0-or-later" in open(f, encoding="utf-8").read()]
+check("D-H: no brand SVG still calls itself GPL-3.0-or-later", not stale, stale)
 
 if UPSTREAM_GRANT:
     bad = [str(l) for rxs, l, c in rules if any(UPSTREAM in x for x in c) and l != "GPL-2.0-or-later"]

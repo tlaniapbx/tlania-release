@@ -15,8 +15,8 @@ archivos originales, nunca para código de origen externo (*upstream*).
 | Componente | Dónde | Titular | Licencia | Origen |
 |---|---|---|---|---|
 | Herramientas de publicación, configuración de apt, empaquetado, pruebas, CI | este repositorio | 2026 Evert Daniel Romero Garrido; Issabel Foundation and contributors; PaloSanto Solutions S.A. (según la lista de `debian/copyright` «Files: *») | GPL-3.0-or-later | Original de Tlania |
-| Arte de la marca (`src/branding/`: originales SVG y PNG/ICO generados) | este repositorio | 2026 Evert Daniel Romero Garrido | GPL-3.0-or-later (etiquetas SVG, `debian/copyright`) | Original de Tlania; no contiene el logotipo de ningún otro proyecto |
-| `docs/images/*.webp` | este repositorio | Evert Daniel Romero Garrido (titular declarado) | no determinada (`LicenseRef-Tlania-Unresolved`) | NOASSERTION |
+| Arte de la marca (`src/branding/`: originales SVG y PNG/ICO generados; no incluye `render.sh`, que es GPL-3.0-or-later) | este repositorio | 2026 Evert Daniel Romero Garrido | CC-BY-SA-4.0 (decisión D-H del propietario; etiquetas SVG, `REUSE.toml`, `debian/copyright`) | Original de Tlania; no contiene el logotipo de ningún otro proyecto |
+| `docs/images/*.webp` | este repositorio | 2026 Evert Daniel Romero Garrido | CC-BY-SA-4.0 (decisión D-D del propietario, `REUSE.toml`) | Original de Tlania |
 
 ## Original y trabajo de Tlania
 
