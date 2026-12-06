@@ -1,3 +1,11 @@
+tlania-release (0.1.0~alpha4+2) trixie; urgency=medium
+
+  * The tlania metapackage depends on tlania-acme-client (new repository
+    tlania-acme): certificate notices by Telegram now, and the lego/ARI
+    certificate client for secure SIP channels in later versions.
+
+ -- Evert Daniel Romero Garrido <tlaniapbx@gmail.com>  Sat, 05 Dec 2026 21:10:00 -0600
+
 tlania-release (0.1.0~alpha4+1) trixie; urgency=medium
 
   * The tlania metapackage no longer depends on tlania-extras: Tlania Meet

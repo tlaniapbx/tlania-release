@@ -81,6 +81,7 @@ Depends: tlania-release (= ${binary:Version}),
          tlania-portknock,
          tlania-prosody-auth,
          tlania-control-panel,
+         tlania-acme-client,
          unattended-upgrades,
          needrestart,
          ${misc:Depends}
