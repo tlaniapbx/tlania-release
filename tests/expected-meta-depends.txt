@@ -10,7 +10,6 @@ tlania-email-admin
 tlania-endpointconfig2
 tlania-firstboot
 tlania-framework
-tlania-framework-themes-extra
 tlania-geoip
 tlania-my-extension
 tlania-packetbl
@@ -23,4 +22,5 @@ tlania-reports
 tlania-security
 tlania-storage
 tlania-system
+tlania-theme
 unattended-upgrades
