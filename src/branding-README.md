@@ -1,8 +1,10 @@
 # Recursos gráficos de la marca Tlania
 
 Arte del paquete `tlania-branding`, instalado en `/usr/share/tlania/branding/`.
-Todo lo que hay aquí es obra original de Tlania (GPL-3.0-or-later, como el resto de tlania-release):
-el logotipo es un rotulado de línea uniforme dibujado con trazos SVG, no incrusta ninguna fuente.
+Todo lo que hay aquí es obra original de Tlania. El arte (SVG, PNG e ICO) se distribuye bajo CC-BY-SA-4.0
+(decisión D-H del propietario, UL-058); el script `render.sh` es GPL-3.0-or-later, como el resto de tlania-release.
+El nombre y el logotipo de Tlania, como marca, no se licencian con esa concesión.
+El logotipo es un rotulado de línea uniforme dibujado con trazos SVG, no incrusta ninguna fuente.
 
 | Archivo | Uso |
 |---|---|

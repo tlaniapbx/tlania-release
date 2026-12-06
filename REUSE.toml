@@ -18,16 +18,24 @@ SPDX-FileCopyrightText = [
 ]
 SPDX-License-Identifier = "GPL-3.0-or-later"
 
-# debian/copyright "Files: src/branding/*": original Tlania artwork.
+# debian/copyright "Files: src/branding/*": original Tlania artwork. UL-058, decisión del propietario D-H
+# (2026-12-04): el arte de la marca es CC-BY-SA-4.0, igual que D-D (registro: tlania-distro
+# docs/legal/LICENSE-POLICY.md, sección 6). render.sh lleva su propia etiqueta GPL-3.0-or-later.
 [[annotations]]
 path = "src/branding/**"
 precedence = "closest"
-SPDX-FileCopyrightText = "2026 Evert Daniel Romero Garrido"
-SPDX-License-Identifier = "GPL-3.0-or-later"
+SPDX-FileCopyrightText = "2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>"
+SPDX-License-Identifier = "CC-BY-SA-4.0"
 
 # COPYRIGHT.md: declared owner, license not determined.
+
+# --- UL-058, decisión del propietario D-D (2026-12-04): logotipo y arte de grecas de Tlania (MED-01). Registro:
+# tlania-distro docs/legal/LICENSE-POLICY.md, sección 6.
 [[annotations]]
-path = "docs/images/**"
+path = [
+  "docs/images/cenefa-greca-escalonada-01.webp",
+  "docs/images/tlania-logo.webp",
+]
 precedence = "closest"
-SPDX-FileCopyrightText = "NOASSERTION"
-SPDX-License-Identifier = "LicenseRef-Tlania-Unresolved"
+SPDX-FileCopyrightText = "2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>"
+SPDX-License-Identifier = "CC-BY-SA-4.0"

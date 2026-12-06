@@ -1,5 +1,6 @@
 
-Tlania 0.1.0 alpha, central telefónica basada en Issabel. Prueba de concepto: no apta para producción.
+@PRODUCT@, central telefónica basada en Issabel.
+@PRERELEASE@Versión preliminar: no apta para producción.
 Tlania se distribuye con paquetes de Debian 13; Tlania no es Debian ni está respaldada por el
 proyecto Debian.
 

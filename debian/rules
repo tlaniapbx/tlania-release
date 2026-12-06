@@ -4,11 +4,14 @@
 
 include /usr/share/dpkg/pkg-info.mk
 
-# /etc/tlania-release se deriva de la versión del changelog para que ambos no se desfasen:
-# 0.1.0~alpha1 -> "Tlania 0.1.0 alpha", 0.1.0 -> "Tlania 0.1.0".
-# Un sufijo "+N" es una revisión de empaquetado de la misma versión del producto (0.1.0~alpha3+1 sigue siendo
-# "Tlania 0.1.0 alpha").
-PRODUCT := $(shell echo '$(DEB_VERSION_UPSTREAM)' | sed -E 's/\+[0-9]+$$//; s/~(alpha|beta|rc)[0-9]*$$/ \1/')
+# /etc/tlania-release, /etc/issue.d/tlania.issue y /etc/motd.d/tlania se derivan de la versión del
+# changelog (debian/product-version.sh) para que no se desfasen: 0.1.0~alpha4+1 -> "Tlania PBX 0.1.0 alpha.4",
+# 0.1.0~beta1 -> "Tlania PBX 0.1.0 beta.1", 0.1.0 -> "Tlania PBX 0.1.0". Un sufijo "+N" es una revisión de
+# empaquetado de la misma versión del producto. Las líneas de las plantillas que empiezan con @PRERELEASE@
+# solo se conservan en una versión preliminar (alpha, beta o rc).
+PRODUCT := Tlania PBX $(shell sh debian/product-version.sh '$(DEB_VERSION)')
+PRERELEASE := $(shell sh debian/product-version.sh --prerelease '$(DEB_VERSION)' && echo yes)
+RENDER = sed -e 's/@PRODUCT@/$(PRODUCT)/g' $(if $(PRERELEASE),-e 's/^@PRERELEASE@//',-e '/^@PRERELEASE@/d')
 
 %:
 	dh $@
@@ -19,7 +22,11 @@ override_dh_auto_build:
 	# llavero OpenPGP binario para Signed-By (solo el certificado público)
 	gpg --homedir build/gnupg --batch --dearmor < src/tlania-archive-keyring.asc \
 		> build/tlania-archive-keyring.pgp
-	echo 'Tlania $(PRODUCT)' > build/tlania-release
+	test -n '$(filter-out Tlania PBX,$(PRODUCT))'
+	echo '$(PRODUCT)' > build/tlania-release
+	$(RENDER) src/tlania.issue > build/tlania.issue
+	$(RENDER) src/tlania.motd > build/tlania.motd
+	! grep -n '@[A-Z]*@' build/tlania.issue build/tlania.motd
 	cp src/branding-README.md build/README.md
 
 override_dh_auto_test:
@@ -35,8 +42,8 @@ execute_after_dh_install:
 	install -D -m 0644 src/tlania.sources debian/tlania-release/usr/share/tlania-release/tlania.sources
 	install -D -m 0644 src/tlania.pref debian/tlania-release/etc/apt/preferences.d/tlania
 	install -D -m 0644 src/tlania.origins debian/tlania-release/etc/dpkg/origins/tlania
-	install -D -m 0644 src/tlania.issue debian/tlania-release/etc/issue.d/tlania.issue
-	install -D -m 0644 src/tlania.motd debian/tlania-release/etc/motd.d/tlania
+	install -D -m 0644 build/tlania.issue debian/tlania-release/etc/issue.d/tlania.issue
+	install -D -m 0644 build/tlania.motd debian/tlania-release/etc/motd.d/tlania
 	install -D -m 0644 src/52tlania-unattended-upgrades \
 		debian/tlania-release/etc/apt/apt.conf.d/52tlania-unattended-upgrades
 	install -D -m 0644 src/50-tlania.conf debian/tlania-release/etc/needrestart/conf.d/50-tlania.conf

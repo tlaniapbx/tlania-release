@@ -1,6 +1,6 @@
 # Componentes de terceros
 
-Este repositorio no incluye código de terceros. El arte de la marca en `src/branding/` es trabajo propio de Tlania (GPL-3.0-or-later; el nombre y el logotipo de Tlania, como marca, no están licenciados por esa concesión).
+Este repositorio no incluye código de terceros. El arte de la marca en `src/branding/` es trabajo propio de Tlania (CC-BY-SA-4.0, decisión D-H del propietario; el nombre y el logotipo de Tlania, como marca, no están licenciados por esa concesión).
 
 | Elemento | Estado |
 |---|---|
