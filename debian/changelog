@@ -1,3 +1,14 @@
+tlania-release (0.1.0~alpha7+1) trixie; urgency=medium
+
+  * Tlania 0.1.0-alpha.7: rebuild of the installation ISO from main with
+    the fixes of the full interface walkthrough of alpha.6 (voicemail
+    mailboxes written outside their context, empty cdr.conf, full restore
+    removing the Asterisk configuration links and the database password,
+    PBX admin reachable without permission, directory listings, mobile
+    layout, form validation and translations).
+
+ -- Evert Daniel Romero Garrido <tlaniapbx@gmail.com>  Thu, 10 Dec 2026 06:00:00 -0600
+
 tlania-release (0.1.0~alpha6+1) trixie; urgency=medium
 
   * Tlania 0.1.0-alpha.6: rebuild of the installation ISO from main with
