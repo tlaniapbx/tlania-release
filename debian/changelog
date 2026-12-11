@@ -1,3 +1,17 @@
+tlania-release (0.1.0~alpha7+2) trixie; urgency=medium
+
+  * tlania-dahdi: the chan_dahdi.conf seed enables echo cancellation
+    (echocancel=yes, echocancelwhenbridged=no) for every channel; before, the
+    analog channels ran with the OSLEC canceller assigned but off (DAHDI-04).
+    On upgrade, /etc/asterisk/chan_dahdi.conf is replaced only when its
+    sha256 equals an earlier seed (chan_dahdi.conf.seeds); a file changed by
+    the administrator or written by dahdiconfig is kept.
+  * tlania-dahdi-setup applies the FXO tuning values stored in
+    /etc/fxotune.conf with "fxotune -s" after dahdi_cfg; it never runs the
+    tuning itself (DAHDI-04).
+
+ -- Evert Daniel Romero Garrido <tlaniapbx@gmail.com>  Thu, 10 Dec 2026 23:00:00 -0600
+
 tlania-release (0.1.0~alpha7+1) trixie; urgency=medium
 
   * Tlania 0.1.0-alpha.7: rebuild of the installation ISO from main with

@@ -56,6 +56,8 @@ execute_after_dh_install:
 		debian/tlania-dahdi/usr/lib/systemd/system/asterisk.service.d/tlania-dahdi.conf
 	install -D -m 0755 src/dahdi/tlania-dahdi-setup debian/tlania-dahdi/usr/libexec/tlania-dahdi-setup
 	install -D -m 0644 src/dahdi/chan_dahdi.conf debian/tlania-dahdi/usr/share/tlania-dahdi/chan_dahdi.conf
+	install -D -m 0644 src/dahdi/chan_dahdi.conf.seeds \
+		debian/tlania-dahdi/usr/share/tlania-dahdi/chan_dahdi.conf.seeds
 	# los paquetes del kernel nunca se actualizan de forma desatendida mientras DAHDI esté instalado
 	install -D -m 0644 src/dahdi/53tlania-dahdi-kernel \
 		debian/tlania-dahdi/etc/apt/apt.conf.d/53tlania-dahdi-kernel

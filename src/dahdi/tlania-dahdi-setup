@@ -6,22 +6,31 @@
 # y lo aplica con dahdi_cfg. Está pensado para equipos que pueden no tener hardware DAHDI (o ningún
 # módulo construido para el kernel en ejecución): cada paso puede no encontrar nada y siempre termina con 0
 # para que la unidad y el arranque nunca fallen por la ausencia de una tarjeta.
+# TLANIA_DAHDI_ROOT (solo pruebas): prefijo de las rutas que se leen; cuenta únicamente cuando está definido y el
+# uid efectivo no es 0. El script no escribe archivos: lo hacen dahdi_genconf, dahdi_cfg y fxotune en sus rutas.
+R=
+if [ -n "${TLANIA_DAHDI_ROOT:-}" ] && [ "$(id -u)" -ne 0 ]; then R=$TLANIA_DAHDI_ROOT; fi
 modprobe dahdi 2>/dev/null || exit 0
 modprobe wctdm24xxp 2>/dev/null
 udevadm settle --timeout=20 2>/dev/null
-for d in /sys/bus/dahdi_devices/devices/*; do
+for d in "$R"/sys/bus/dahdi_devices/devices/*; do
     [ -e "$d" ] || continue
     dahdi_span_assignments auto "$d" 2>/dev/null
 done
 udevadm settle --timeout=20 2>/dev/null
 # se encontró una tarjeta cuando el controlador registró un dispositivo span; se configura una sola vez, nunca se sobrescribe
-conf=/etc/dahdi/system.conf
-if ls /sys/bus/dahdi_devices/devices/* >/dev/null 2>&1 && command -v dahdi_genconf >/dev/null 2>&1; then
+conf=$R/etc/dahdi/system.conf
+if ls "$R"/sys/bus/dahdi_devices/devices/* >/dev/null 2>&1 && command -v dahdi_genconf >/dev/null 2>&1; then
     if ! grep -qE '^[[:space:]]*(fxsks|fxsls|fxsgs|fxoks|fxols|fxogs|e&m|bchan|dchan|span)' "$conf" 2>/dev/null; then
         dahdi_genconf 2>/dev/null
     fi
 fi
 if grep -qE '^[[:space:]]*(fxsks|fxsls|fxsgs|fxoks|fxols|fxogs|e&m|bchan|dchan|span)' "$conf" 2>/dev/null; then
     dahdi_cfg 2>/dev/null
+    # valores de fxotune guardados por el administrador: se aplican (-s) en cada arranque. La sintonización
+    # misma (-i) descuelga la línea y nunca se ejecuta aquí.
+    if [ -s "$R/etc/fxotune.conf" ] && command -v fxotune >/dev/null 2>&1; then
+        fxotune -s 2>/dev/null
+    fi
 fi
 exit 0
