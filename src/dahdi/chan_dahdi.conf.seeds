@@ -1,0 +1,10 @@
+# SPDX-FileCopyrightText: 2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Sumas sha256 de las semillas chan_dahdi.conf que tlania-dahdi publicó antes. El postinst reemplaza
+# /etc/asterisk/chan_dahdi.conf por la semilla actual solo cuando su suma está en esta lista: cualquier otro
+# contenido lo escribió el administrador o dahdiconfig y se conserva. Al cambiar la semilla, agregue aquí la suma
+# de la versión anterior.
+# 0.1.0~alpha3
+871f5f6bb2757cf8d142f2d691d7ca4b719a2d47191ce94891d8e058f5c3fc1f
+# 0.1.0~alpha3+1 a 0.1.0~alpha7+1
+50903125b687e022f3ac01df9702b508611c22a5003b5f855214c123d54d44d4

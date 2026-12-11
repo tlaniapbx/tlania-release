@@ -51,9 +51,11 @@ Description: DAHDI telephony drivers and boot setup for Tlania
  headers), the DAHDI tools and the Asterisk DAHDI channel module, and sets
  them up at boot: the modules are loaded, the spans of each Digium card are
  assigned, the channels are configured once with dahdi_genconf and applied
- with dahdi_cfg, all before Asterisk starts. It succeeds on a machine with no
- DAHDI hardware. A minimal /etc/asterisk/chan_dahdi.conf is written only when
- none exists.
+ with dahdi_cfg, together with any FXO tuning values stored in
+ /etc/fxotune.conf (fxotune -s), all before Asterisk starts. It succeeds on a
+ machine with no DAHDI hardware. A minimal /etc/asterisk/chan_dahdi.conf with
+ echo cancellation is written when none exists, or replaces an earlier
+ package seed that was never modified.
 
 Package: tlania
 Section: metapackages
