@@ -1,3 +1,13 @@
+tlania-release (0.1.0~beta1) trixie; urgency=medium
+
+  * Release Tlania PBX 0.1.0 beta.1: the 0.1.0 feature set is defined and the
+    release stays in testing and bug fixing. It is published only in
+    tlania-13-testing.
+  * /etc/tlania-release, /etc/issue.d/tlania.issue and /etc/motd.d/tlania
+    read "Tlania PBX 0.1.0 beta.1", derived from this changelog version.
+
+ -- Evert Daniel Romero Garrido <tlaniapbx@gmail.com>  Fri, 11 Dec 2026 04:23:52 -0600
+
 tlania-release (0.1.0~alpha7+2) trixie; urgency=medium
 
   * tlania-dahdi: the chan_dahdi.conf seed enables echo cancellation
