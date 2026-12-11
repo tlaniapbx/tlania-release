@@ -23,7 +23,7 @@ for p in dahdi-dkms dahdi-linux dahdi linux-headers-amd64 tlania-asterisk-dahdi;
 done
 for f in usr/lib/modules-load.d/tlania-dahdi.conf usr/lib/systemd/system/tlania-dahdi.service \
          usr/lib/systemd/system/asterisk.service.d/tlania-dahdi.conf usr/libexec/tlania-dahdi-setup \
-         usr/share/tlania-dahdi/chan_dahdi.conf; do
+         usr/share/tlania-dahdi/chan_dahdi.conf usr/share/tlania-dahdi/chan_dahdi.conf.seeds; do
     [ -e "$work/x/$f" ] && ok "ships /$f" || bad "missing /$f"
 done
 [ "$(stat -c %a "$work/x/usr/libexec/tlania-dahdi-setup" 2>/dev/null)" = 755 ] && ok "setup script is executable" || bad "setup script mode"
@@ -35,7 +35,8 @@ grep -q '^Before=asterisk.service' "$u" 2>/dev/null && grep -q '^Type=oneshot' "
 grep -q '^Wants=tlania-dahdi.service' "$work/x/usr/lib/systemd/system/asterisk.service.d/tlania-dahdi.conf" 2>/dev/null &&
     grep -q '^After=tlania-dahdi.service' "$work/x/usr/lib/systemd/system/asterisk.service.d/tlania-dahdi.conf" && ok "asterisk drop-in: after and wants tlania-dahdi" || bad "drop-in content"
 grep -q 'enable.*tlania-dahdi' "$work/ctl/postinst" 2>/dev/null && ok "postinst enables the unit" || bad "postinst does not enable the unit"
-grep -q 'chan_dahdi.conf' "$work/ctl/postinst" && grep -q '\[ ! -e /etc/asterisk/chan_dahdi.conf \]' "$work/ctl/postinst" &&
+# el comportamiento del postinst sobre chan_dahdi.conf lo prueba dahdi_setup_test.sh
+grep -q 'conf=$R/etc/asterisk/chan_dahdi.conf' "$work/ctl/postinst" && grep -q '\[ ! -e "$conf" \]' "$work/ctl/postinst" &&
     ok "postinst writes chan_dahdi.conf only when absent" || bad "postinst chan_dahdi.conf guard"
 # la exclusión del kernel: con DAHDI instalado, unattended-upgrades deja los paquetes del kernel al
 # administrador (un kernel nuevo necesita sus módulos DKMS construidos antes del reinicio)

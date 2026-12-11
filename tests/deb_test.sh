@@ -259,7 +259,10 @@ exp=$(sed "s/\${binary:Version}/$ver/" "$here/expected-meta-depends.txt" | sort)
 [ "$mdeps" = "$exp" ] && ok "tlania Depends = tests/expected-meta-depends.txt" \
     || { bad "tlania Depends differ:"; diff <(echo "$exp") <(echo "$mdeps"); }
 grep -qiE 'issabel|dahdi' <<<"$mdeps" && bad "tlania depends on an issabel or DAHDI package" || ok "meta: no issabel, no DAHDI"
-# Tlania Meet se retiró de esta versión (EXT-001): una instalación nueva no instala tlania-extras
+# los temas web de la ISO son tlania y tlania3 (tlania-theme); farsi_rtl (tlania-framework-themes-extra) ya no se instala
+grep -qx 'tlania-theme' <<<"$mdeps" && ok "meta: tlania-theme (tlania, tlania3)" || bad "tlania does not depend on tlania-theme"
+grep -qx 'tlania-framework-themes-extra\( .*\)\?' <<<"$mdeps" && bad "tlania depends on tlania-framework-themes-extra" || ok "meta: no tlania-framework-themes-extra"
+# Tlania Meet se retiró de esta versión: una instalación nueva no instala tlania-extras
 grep -qx 'tlania-extras\( .*\)\?' <<<"$mdeps" && bad "tlania depends on tlania-extras (Tlania Meet, EXT-001)" || ok "meta: no tlania-extras (EXT-001)"
 mrec=$(field "$meta" Recommends | tr ',' '\n' | sed 's/^ *//' | sort | xargs)
 [ "$mrec" = "certbot roundcube spamassassin" ] && ok "tlania Recommends: certbot roundcube spamassassin" || bad "tlania Recommends: $mrec"
