@@ -1,3 +1,14 @@
+tlania-release (0.1.0~beta2) trixie; urgency=medium
+
+  * Release Tlania PBX 0.1.0 beta.2: the 0.1.0 feature set stays defined and
+    the release stays in testing and bug fixing. It is published only in
+    tlania-13-testing. It includes the fixes from the beta.1 validation;
+    beta.1 was never published.
+  * /etc/tlania-release, /etc/issue.d/tlania.issue and /etc/motd.d/tlania
+    read "Tlania PBX 0.1.0 beta.2", derived from this changelog version.
+
+ -- Evert Daniel Romero Garrido <tlaniapbx@gmail.com>  Fri, 11 Dec 2026 19:56:56 -0600
+
 tlania-release (0.1.0~beta1) trixie; urgency=medium
 
   * Release Tlania PBX 0.1.0 beta.1: the 0.1.0 feature set is defined and the
