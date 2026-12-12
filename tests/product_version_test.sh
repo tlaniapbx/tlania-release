@@ -24,6 +24,7 @@ done <<'TABLE'
 0.1.0~alpha4 0.1.0_alpha.4
 0.1.0~alpha3+1 0.1.0_alpha.3
 0.1.0~beta1 0.1.0_beta.1
+0.1.0~beta2 0.1.0_beta.2
 1:0.2.0~beta3 0.2.0_beta.3
 0.1.0~beta1~rc2 0.1.0_beta.1_rc2
 0.1.0~rc1 0.1.0_rc1
