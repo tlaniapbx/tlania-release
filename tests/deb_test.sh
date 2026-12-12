@@ -265,7 +265,12 @@ grep -qx 'tlania-framework-themes-extra\( .*\)\?' <<<"$mdeps" && bad "tlania dep
 # Tlania Meet se retiró de esta versión: una instalación nueva no instala tlania-extras
 grep -qx 'tlania-extras\( .*\)\?' <<<"$mdeps" && bad "tlania depends on tlania-extras (Tlania Meet, EXT-001)" || ok "meta: no tlania-extras (EXT-001)"
 mrec=$(field "$meta" Recommends | tr ',' '\n' | sed 's/^ *//' | sort | xargs)
-[ "$mrec" = "certbot roundcube spamassassin" ] && ok "tlania Recommends: certbot roundcube spamassassin" || bad "tlania Recommends: $mrec"
+# texto a voz: el módulo Mensajes de voz sintetizada es un módulo de Tlania (Depends, arriba); el motor Piper
+# (binario solo amd64) y sus voces van en Recommends, como los recomienda el propio módulo
+[ "$mrec" = "certbot roundcube spamassassin tlania-piper tlania-piper-voices-es-mx" ] \
+    && ok "tlania Recommends: certbot roundcube spamassassin tlania-piper tlania-piper-voices-es-mx" || bad "tlania Recommends: $mrec"
+grep -qx 'tlaniapbx-module-ttsprompts' <<<"$mdeps" && ok "meta: tlaniapbx-module-ttsprompts (Text to Speech menu entry)" \
+    || bad "tlania does not depend on tlaniapbx-module-ttsprompts"
 [ -z "$(paths "$meta" | grep -v '/$' | grep -v '^/usr/share/doc/tlania/')" ] && ok "meta ships only /usr/share/doc/tlania/" \
     || bad "meta ships files: $(paths "$meta" | grep -v '/$' | grep -v '^/usr/share/doc/tlania/' | xargs)"
 compgen -G "$work/ctl-tlania/*" | grep -qE '/(pre|post)(inst|rm)$' && bad "meta has a maintainer script" || ok "meta has no maintainer script"

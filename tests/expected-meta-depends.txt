@@ -15,6 +15,7 @@ tlania-my-extension
 tlania-packetbl
 tlania-pbx
 tlaniapbx
+tlaniapbx-module-ttsprompts
 tlania-portknock
 tlania-prosody-auth
 tlania-release (= ${binary:Version})

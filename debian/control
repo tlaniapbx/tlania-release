@@ -69,6 +69,7 @@ Depends: tlania-release (= ${binary:Version}),
          tlania-firstboot,
          tlania-config-helpers,
          tlaniapbx,
+         tlaniapbx-module-ttsprompts,
          tlania-pbx,
          tlania-system,
          tlania-security,
@@ -87,11 +88,13 @@ Depends: tlania-release (= ${binary:Version}),
          unattended-upgrades,
          needrestart,
          ${misc:Depends}
-Recommends: roundcube, spamassassin, certbot
+Recommends: roundcube, spamassassin, certbot, tlania-piper, tlania-piper-voices-es-mx
 Description: complete Tlania PBX distribution (metapackage)
  Installs the complete Tlania PBX: Asterisk 24 LTS (tlania-asterisk), the
- web framework, the PBX engine, every Tlania module and the update policy
- tools (unattended-upgrades, needrestart). The DAHDI hardware drivers are
+ web framework, the PBX engine, every Tlania module (Synthesized Voice
+ Messages included, with the local Piper text to speech engine and its
+ Mexican Spanish voices as recommends) and the update policy tools
+ (unattended-upgrades, needrestart). The DAHDI hardware drivers are
  optional and not installed by this package.
 
 Package: tlania-branding
