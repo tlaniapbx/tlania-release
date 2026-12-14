@@ -3,7 +3,7 @@
 #
 # SPDX-FileCopyrightText: 2026 Evert Daniel Romero Garrido <tlaniapbx@gmail.com>
 # SPDX-License-Identifier: GPL-3.0-or-later
-# dahdi_setup_test.sh: comportamiento de fábrica de tlania-dahdi sobre una raíz falsa (DAHDI-04).
+# dahdi_setup_test.sh: comportamiento de fábrica de tlania-dahdi sobre una raíz falsa.
 #   - tlania-dahdi-setup: dahdi_genconf solo la primera vez, dahdi_cfg, y "fxotune -s" solo cuando
 #     /etc/fxotune.conf existe y no está vacío; nunca ejecuta la sintonización (-i, -b, -d).
 #   - la semilla chan_dahdi.conf activa el cancelador de eco en [channels].
